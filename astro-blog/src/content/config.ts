@@ -13,6 +13,7 @@ const posts = defineCollection({
       z.array(z.string()),
     ]).default([]),
     subtitle: z.string().optional(),
+    draft: z.boolean().default(false),
   }),
 });
 

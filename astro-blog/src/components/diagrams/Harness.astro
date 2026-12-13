@@ -1,0 +1,46 @@
+<!-- The harness, drawn like the Agent panel in LlmVsAgent, with a harness box around everything except the text in and out -->
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 580 290" role="img" aria-labelledby="harness-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="harness-title">The harness is everything around the LLM. Text comes in, goes through the harness to the LLM, and the answer goes back out. Inside the harness: the LLM reads and writes the chat history, including its tool calls and their results, and takes actions with the tools, getting the results back. This agent loop goes round until the LLM answers, up to MAX_STEPS = 10 rounds.</title>
+      <defs>
+        <marker id="harness-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+        <marker id="harness-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head-accent" />
+        </marker>
+      </defs>
+
+      <!-- Harness -->
+      <rect class="d-zone" x="100" y="40" width="380" height="230" rx="12" />
+      <text class="d-zone-label" x="114" y="60">harness</text>
+
+      <!-- Text in, LLM, text out -->
+      <text class="d-label" x="50" y="109" text-anchor="middle">Text</text>
+      <path class="d-arrow" d="M72,104 H216" marker-end="url(#harness-head)" />
+      <rect class="d-box-accent" x="220" y="82" width="90" height="44" rx="10" />
+      <text class="d-label" x="265" y="109" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M312,104 H520" marker-end="url(#harness-head)" />
+      <text class="d-label" x="544" y="109" text-anchor="middle">Text</text>
+
+      <!-- Chat history, including tool calls and their results -->
+      <path class="d-arrow" d="M240,130 L207,176" marker-start="url(#harness-head)" marker-end="url(#harness-head)" />
+      <text class="d-sub" x="215" y="153" text-anchor="end">Read/Write</text>
+      <rect class="d-box" x="130" y="180" width="120" height="40" rx="6" />
+      <text class="d-label" x="190" y="205" text-anchor="middle">Chat history</text>
+
+      <!-- Tools: action out, result back, round again -->
+      <path class="d-arrow-accent" d="M280,130 C280,158 295,174 312,178" marker-end="url(#harness-head-accent)" />
+      <path class="d-arrow-accent" d="M372,178 C372,150 345,132 312,128" marker-end="url(#harness-head-accent)" />
+      <text class="d-sub" x="298" y="152">Action</text>
+      <text class="d-sub" x="376" y="152">Result</text>
+      <rect class="d-box-call" x="280" y="180" width="120" height="40" rx="6" />
+      <text class="d-label" x="340" y="205" text-anchor="middle">Tools</text>
+
+      <!-- The loop and its limit -->
+      <text class="d-accent-text" x="290" y="252" text-anchor="middle">Agent loop, up to MAX_STEPS = 10 rounds</text>
+    </svg>
+  </div>
+  <figcaption>The harness is everything around the LLM: the chat history it reads and writes, the tools it can use, and the agent loop that keeps it going, up to a limit of MAX_STEPS rounds. Text goes in and out through the harness.</figcaption>
+</figure>

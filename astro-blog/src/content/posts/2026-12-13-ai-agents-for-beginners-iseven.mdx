@@ -1,0 +1,489 @@
+---
+title: 'AI Agents for beginners: isEven() with an agent'
+date: 2026-12-13
+author: Khun
+cover: '/assets/img/iseven_with_ml_2/banner_v2.jpg'
+draft: false
+tags: [AI, agent, LLM, MCP, tutorial, beginner, funny, meme]
+---
+
+import CaptionedImage from '../../components/CaptionedImage.astro';
+import LlmBox from '../../components/diagrams/LlmBox.astro';
+import LlmIO from '../../components/diagrams/LlmIO.astro';
+import LlmVsAgent from '../../components/diagrams/LlmVsAgent.astro';
+import AgentLoop from '../../components/diagrams/AgentLoop.astro';
+import TaoLoop from '../../components/diagrams/TaoLoop.astro';
+import Harness from '../../components/diagrams/Harness.astro';
+import RightAnswerWrongPath from '../../components/diagrams/RightAnswerWrongPath.astro';
+import ToolsMcpSkills from '../../components/diagrams/ToolsMcpSkills.astro';
+import KitchenAnalogy from '../../components/diagrams/KitchenAnalogy.astro';
+import StructuredVsFree from '../../components/diagrams/StructuredVsFree.astro';
+import InputFlexibility from '../../components/diagrams/InputFlexibility.astro';
+import Playground from '../../components/Playground.astro';
+
+## Introduction
+In my last [AI tutorial](/2020/03/26/machine-learning-for-beginners-using-ai-to-write-simple-functions-like-iseven), I came up with a traditional machine learning solution to write an isEven() function. However, it's been 6 years, and the world has changed a lot with new advancements in the AI field. We've entered a new era of AI, dominated by a specific type of ML (machine learning) model called **LLMs (large language models)**, and **AI agents** powered by these LLMs.
+
+The (overly-engineered) solutions we had from the previous post still have a few issues:
+- **Unable to handle all integers:** The previous ML solution is only able to handle 0 to 255.
+- **Unable to handle written words:** The previous ML solution won't answer for input like "thirty million".
+- **Unable to handle negative integers:** The previous ML solution can't answer for -3.
+
+In this post, I'm once again teaching you guys how to write isEven(), and you get to learn these concepts:
+- Predictive AI vs Generative AI
+- What is an LLM
+- LLM vs Chatbot vs Agentic Workflow vs AI Agent
+- Tools vs MCP vs Skills
+- What is an agent loop and how to write one
+
+### Disclaimer
+
+This is a **satirical post** that aims at helping you learn concepts of LLM and agentic AI, **not a proper tutorial** for your actual isEven() work in production.
+
+## Predictive AI vs Generative AI
+In the first post, we successfully trained a **predictive AI** model to perform the classification task for integers. In this post, however, we are going to use **generative AI** for this task.
+
+So what exactly is the difference between predictive AI and generative AI? Refer to the table below.
+
+<figure class="captioned-table">
+
+| | Predictive AI | Generative AI |
+|---|---|---|
+| Purpose | Understand **existing data** and **predict** outcomes | **Generate new content** |
+| Output | **Predictions**: labels, scores, numbers, coordinates | **New content**: text, images, audio, video, code |
+| Typical tasks | **Classify:** spam filter<br />**Predict:** house price estimator<br />**Detect:** face detection | **Create:** image generator<br />**Translate:** language translator<br />**Summarize:** meeting notes summarizer |
+| Example models | **Decision trees:** Random Forest, XGBoost<br />**Regression:** linear, logistic<br />**Object detectors:** YOLO | **LLMs:** ChatGPT, Claude, Gemini<br />**Image generators:** Stable Diffusion, Midjourney<br />**Video generators:** Veo, Runway |
+| Model size | Generally **smaller** | Generally **larger** |
+| Inference speed | Generally **faster** | Generally **slower** |
+| Deterministic | **Yes** | **Mostly**, with temperature 0 and a fixed seed |
+
+<figcaption>Predictive AI predicts from existing data, while generative AI creates new content.</figcaption>
+</figure>
+
+To oversimplify, predictive AI is like a student trained to answer **MCQs**, while generative AI is trained to take **writing tests**. The diagram below shows an example of predictive AI vs generative AI.
+
+<StructuredVsFree />
+
+
+{/*
+- bridge from the last post: that model was predictive AI, this post is generative AI
+- Predictive AI (traditional ML): learns from labelled examples, outputs a label or a number from a fixed set
+  - last post: 8 bits in → even / odd out. Trained from scratch, for this one task only
+  - cheap, fast, consistent, easy to measure (accuracy). But narrow, and needs a training dataset
+- Generative AI: learns from a huge pile of data, outputs new content (text, images, code)
+  - an LLM is generative AI for text: pre-trained once, then steered with a prompt for many tasks
+  - "is thirty million even?" in → a sentence out. The answer can be anything, so it can ramble or be wrong
+- the twist: an LLM is still "predicting", just the next word, over and over. The difference is the output: a fixed label vs new content
+- isEven example side by side: predictive = classify the number; generative = write a reply about the number
+- maybe a small table: output, training, data needed, cost, can it be wrong in creative ways?
+*/}
+
+## What is an LLM?
+
+A prime example of generative AI is an LLM. So what exactly is an LLM? LLM means **large language model**. Without getting too technical, think of an LLM as a **magical black box that takes in text and spills out text**. You can ask it questions and it will tell you the answer.
+
+However, do note that it **does not have memory** inherently, as shown in the diagram below.
+
+<LlmBox />
+
+## The agentic AI solution
+
+Just like our last tutorial, we are going to solve the classic problem of classifying an integer as even or odd.
+
+Last time, we wrote an isEven() function by preparing a dataset and training a machine learning model from scratch. This time we are **writing an agent** that specifically helps us in this task via a **chat interface**. We also **no longer need to train our model from scratch**. Instead, we will use a **pre-trained model** and provide it with tools, skills and MCP to help with the task. The concepts for these will be introduced later.
+
+But you might ask, "Hey, didn't you just tell me that generative AI is built for creating new content, and predictive AI is more suitable for classification problems like this?" Well, yes, but we can also guide generative AI to give us **structured output** and use it as a classifier. It also has one advantage over predictive AI: we can have **free-form input** without creating customized preprocessing pipelines. The difference can be seen in the table below.
+
+<figure class="captioned-table">
+
+| | Decision tree | LLM agent |
+|---|---|---|
+| Type | Predictive | Generative |
+| Input | **0 to 255** | **Any text**: "42", "thirty million", "Why?" |
+| Output | **“Even” or “Odd”** | **Sentences**, hopefully saying even or odd |
+| Size | **A few KB** | **~2.7 GB** |
+| Speed | **Microseconds** | **Seconds** |
+
+<figcaption>The LLM agent accepts any text, but it's much bigger and slower than a decision tree.</figcaption>
+</figure>
+
+The diagram below asks the same question in different ways: the predictive AI only accepts the exact format, while the agent handles them all.
+
+<InputFlexibility />
+
+
+## LLM vs Chatbot vs Agentic Workflow vs Agent
+
+### LLM
+
+To recap, LLM is a magical black box, or you can think of it as a brain in a jar that reasons and replies something after you talk to it. However, it **doesn't remember anything**, as shown below.
+
+<LlmIO variant="llm" />
+
+So if you ask it "Why?" after your question, it **has no idea what you are asking about**, as seen in the diagram above. If we give the LLM some memory, congratulations, it has now become a **chatbot**.
+
+### Chatbot
+
+A chatbot is basically an **LLM with memory**. The memory is just the **chat history**, which is appended after each interaction (question from user and answer from LLM). After each interaction, the chat history is **prepended to the new message** from user, so the LLM knows what was said earlier. The diagram below shows the chat history being sent with each new message.
+
+<LlmIO variant="chatbot" />
+
+### Tools
+
+Now an LLM or chatbot can only speak but never act. Or can it? An LLM relies on **tools** to perform actions, and it can **summon them any time**, just like Thor summoning his Mjolnir.
+
+<figure class="captioned-image">
+  <img src="/assets/img/ai_agents_iseven/thor-mjolnir.gif" alt="Thor holds out his hand to summon Mjolnir." width="500" height="268" loading="lazy" style="max-width: 480px; height: auto" />
+  <figcaption>Thor summoning his tool. Mjolnir is there whenever he needs it. Same with the LLM's tools: they're always on hand, and it calls one only when the job needs it. GIF: Pinterest</figcaption>
+</figure>
+
+But how does an LLM call its tools? **With words.** Think of the Dragonborn in [TES: Skyrim](https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim). In the game, the Dragonborn can speak in the dragon tongue, where the words become magical and powerful enough to blast people away. Like the Dragonborn, when an LLM **speaks in the right format**, it can **turn words into actions**. These words are called a **tool call request**.
+
+<figure class="captioned-image">
+  <img src="/assets/img/ai_agents_iseven/fus-ro-dah.gif" alt="The Dragonborn shouts “Fus Ro Dah” and the blast knocks Lydia off a cliff." width="320" height="180" loading="lazy" style="max-width: 480px; height: auto" />
+  <figcaption>“Fus Ro Dah!” The Dragonborn turning words into action. Sorry, Lydia. An LLM does the same: the right words, in the right format, make things happen. GIF: <a href="https://makeagif.com/gif/fus-ro-dahing-lydia-off-a-cliff-mUj2uA">MakeAGif</a></figcaption>
+</figure>
+
+So how does this actually work? Refer to the code snippet below:
+
+```python
+# The tools are described as text, together with the user's question
+prompt = """You can use these tools:
+{"name": "text_to_number",
+ "description": "Convert a number written in words or digits into an integer.",
+ "parameters": {"text": "string"}}
+{"name": "is_even",
+ "description": "Check if an integer is even.",
+ "parameters": {"number": "integer"}}
+
+User: Is negative two even?"""
+
+# The LLM replies with a tool call request: plain text that looks like JSON
+# The name of the function, and the arguments are specified
+reply = '{"name": "text_to_number", "arguments": {"text": "negative two"}}'
+
+# The text is parsed into a real dict, e.g. call["name"] == "text_to_number"
+call = json.loads(reply)
+# The code runs the tool named in the reply, with the given arguments
+# e.g. text_to_number(text="negative two") gives -2
+result = TOOLS[call["name"]](**call["arguments"])
+```
+
+In practice, the **LLM provider** (like Ollama) **formats the tools into the prompt** and **parses the reply** for us. The diagram below shows what the LLM sees, and what it replies.
+
+<LlmIO variant="tools" />
+
+Now that the LLM can use tools, who decides when to use them? If the **code** decides the steps, we get an **agentic workflow**. If the **LLM** decides, we get an **agent**. Let's look at both.
+
+
+
+### Agentic Workflow
+
+An **agentic workflow** uses an LLM within a **developer-defined execution flow**. The **code determines what happens next**, while the **LLM handles the reasoning and tasks assigned to it**. In some cases, the LLM also gets to **decide which path to take**, but only from the **options defined by the code**. For example, it reads a support ticket and picks "billing" or "technical", then the code runs the steps for that path. In our case, the LLM extracts the number from the message, then the code converts it with `text_to_number()` and checks it with `is_even()`. It follows the **same steps every time**, as shown below.
+
+<LlmIO variant="workflow" />
+
+This predictability is its strength, but also its weakness. Every request takes the **same path**, so it's **faster, cheaper, and easier to test** than an agent. That's why workflows are everywhere in **well-defined tasks**: pulling fields out of invoices, sorting support tickets, summarizing documents.
+
+The catch is that it **can only handle what the steps were built for**. When we follow up with "Why?", the agentic workflow runs its steps as always: it asks the LLM to copy a number out of "Why?", gets a made-up **1** instead, and the code **happily answers False**, about a number nobody asked about, as shown below.
+
+<LlmIO variant="workflowWhy" />
+
+Just like a robot vacuum sticking to its route, no matter what's in the way.
+
+<figure class="captioned-image">
+  <img src="/assets/img/ai_agents_iseven/robot-vacuum.gif" alt="A robot vacuum gets stuck between chair legs." width="500" height="282" loading="lazy" style="max-width: 480px; height: auto" />
+  <figcaption>A robot vacuum sticking to its route, chair legs or not. An agentic workflow does the same: it runs its fixed steps, even when the question doesn't fit them. GIF: <a href="https://the-gadgeteer.com/">The Gadgeteer</a></figcaption>
+</figure>
+
+### Agent
+
+An **agent** is an **LLM with memory and tools**, but the **LLM decides which tool to call next**, based on the results it gets back. It keeps going in a **loop** until it decides it already has the answer. The two biggest differences here are:
+
+1. The agent **remembers what action it took earlier**.
+2. It **decides the order of tool calls**, not predetermined by the code.
+
+Think of Mickey and his Mouseketools. Mickey has his Mouseketools around and picks one when he needs it.
+
+<figure class="captioned-image">
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+    <img src="https://static.wikia.nocookie.net/mickeyclub/images/b/b4/Mouseketools_Building_Blocks_Magnifying_Glass_Cookie_Jars_Mystery_Mouseketool_Scarf.png/revision/latest/scale-to-width-down/1000?cb=20260717194357" alt="The day's Mouseketools: building blocks, a magnifying glass, cookie jars, a mystery Mouseketool and a scarf." width="1000" height="563" loading="lazy" style="height: auto; max-height: 200px; width: auto; margin: 0" />
+    <img src="/assets/img/ai_agents_iseven/surprise-tool.gif" alt="Mickey Mouse says: that's a surprise tool that will help us later." width="498" height="373" loading="lazy" style="height: auto; max-height: 200px; width: auto; margin: 0" />
+  </div>
+  <figcaption>In the beginning of every episode of Mickey Mouse Clubhouse, Mickey gets a list of Mouseketools, and picks the right tool when a problem comes up. An agent works the same way: it gets a list of tools at the start, then decides which one to use, and when. Images: <a href="https://mickeyclub.fandom.com/">Mickey Mouse Clubhouse Wiki</a>, <a href="https://tenor.com/view/surprise-tool-mickey-mouse-mickey-clubhouse-gif-18764497">Tenor</a></figcaption>
+</figure>
+
+The diagram below shows the agent answering "Is negative two even?" over three rounds, using two tool calls before finally answering it.
+
+<LlmIO variant="agent" />
+
+#### The harness
+
+An LLM on its own can only take text in and give text out. What turns it into an agent is the code around it, called the **harness**. If the LLM is the brain, the harness is the body. It gives the LLM a way to **act**, **remember**, and **stop**. In our agent, the harness has four parts, as shown below:
+
+- **The agent loop:** keeps calling the LLM until it has an answer.
+- **Tools:** what the LLM can ask the harness to run.
+- **Memory:** the chat history, including tool calls and their results.
+- **Limits:** `MAX_STEPS`, so it knows when to stop and not loop forever.
+
+<Harness />
+
+#### The agent loop
+
+At the heart of the harness is the **agent loop**. One of the classic agent loop patterns is **Think → Act → Observe**, an idea popularized by the [ReAct](https://arxiv.org/abs/2210.03629) paper. In this loop pattern, an agent **thinks** about what to do next, **acts** on it, then **observes** the result. It repeats until no more action is needed, then gives the answer. There are other loop patterns but we won't cover all of them here.
+
+<TaoLoop />
+
+So what does this loop look like in our agent? The diagram below shows our implementation, with the same icons: the LLM does the **thinking**, running a tool is the **action**, and adding the result to the chat history is the **observation**. A mechanism is also added to prevent the agent from getting stuck in the loop. 
+
+<AgentLoop />
+
+Here's the same loop as code. It's simpler than it sounds:
+
+```python
+async def run_agent(session, active_tools, execute):
+
+    # The loop, with a limit so a confused model can't go round forever
+    for _ in range(MAX_STEPS):
+
+        # Send the whole chat history and the list of tools to the LLM
+        msg = await session.call_llm(session.chat_history, active_tools)
+
+        # The LLM asked for tool calls, e.g. text_to_number("negative two")
+        if msg.get("tool_calls"):
+
+            # Save the LLM's request in the chat history, so it remembers what it asked for
+            session.chat_history.append(msg)
+
+            # The LLM can ask for several tools at once, so run each of them
+            for i, tool_call in enumerate(msg["tool_calls"]):
+
+                # e.g. name = "text_to_number", args = {"text": "negative two"}
+                name = tool_call["function"]["name"]
+                args = tool_call["function"]["arguments"]
+
+                # The code runs the tool, not the LLM
+                tool_result = await execute(name, args)
+
+                # Add the result to the chat history, so the LLM can read it
+                session.chat_history.append({
+                    "role": "tool",
+                    "tool_call_id": tool_call.get("id", f"call_{i}"),
+                    "content": tool_result,
+                })
+
+            # Go round again: the LLM decides what to do with the results
+            continue
+
+        # No tool calls: the LLM replied with a normal answer, so it's done
+        final_response = msg.get("content") or ""
+        session.chat_history.append({"role": "assistant", "content": final_response})
+        
+        return final_response
+
+    # Hit the limit without a final answer
+    return f"Gave up after {MAX_STEPS} steps."
+```
+
+Since the tool result goes into the chat history, the LLM can **"see" what happened** in the next round. That's the whole trick: everything fancy about agents is built on these **~20 lines**.
+
+The table below maps each part of the code back to the harness:
+
+<figure class="captioned-table">
+
+| Part | Role |
+|---|---|
+| `run_agent()` | Minimal harness |
+| `for` loop | Agent loop |
+| `session.call_llm()` | LLM invocation |
+| `execute()` | Tool execution |
+| `chat_history` | Context / state management |
+| `MAX_STEPS` | Execution constraint |
+
+<figcaption>Each part of the harness, and where to find it in the code.</figcaption>
+</figure>
+
+Notice `MAX_STEPS` (10 in our harness): it's a **safety net**, so a confused model can't loop forever and run up the bill.
+
+Unlike the agentic workflow, the agent has the **whole chat history**, so when we follow up with "Why?", it can **explain its earlier answer**, as shown below.
+
+<LlmIO variant="agentWhy" />
+
+That flexibility comes at a cost, though: an agent makes **more LLM calls**, so it's **slower, costs more, and is harder to predict**. If the steps are fixed, an **agentic workflow** is often the better choice, but an agent system can handle more open-ended problems.
+
+### Overview
+
+The diagram below shows the differences between the concepts we discussed earlier.
+
+<LlmVsAgent />
+
+The table below summarizes what we discussed earlier:
+
+<figure class="captioned-table">
+
+| | LLM | Chatbot | Workflow | Agent |
+|---|---|---|---|---|
+| Memory | ❌ | Chat history | Optional | Chat history + tool calls |
+| Tools | ❌ | ❌ | ✅ | ✅ |
+| Execution path | — | — | **Fixed**: defined by code | **Dynamic**: decided by LLM |
+| How it answers "Is negative two even?" | **Guesses** | **Guesses** | LLM extracts "negative two", then code runs `text_to_number()` → `is_even()` | LLM calls `text_to_number()`, sees −2, then calls `is_even()` |
+| Best for | One-off questions | Conversations | **Well-defined tasks** with known steps | **Open-ended tasks** where the steps aren't known upfront |
+
+<figcaption>The chatbot adds memory, the workflow adds tools on a fixed path, and the agent has both and picks its own path.</figcaption>
+</figure>
+
+## Tools vs MCP vs Skills
+
+Now we have an agent that can pick its own tools and loop until it has the answer. But as we add more tools and more rules, two problems show up:
+- **The tools are built into the harness.** To add a tool, we have to change the harness, and another harness can't use our tools without copy-pasting the code.
+- **The system prompt keeps growing** with instructions on how to use the tools, even when most of them aren't needed.
+
+This is where MCP and skills come in, one for each problem:
+- **MCP (Model Context Protocol)** solves the first. MCP is an **open-source standard** introduced by Anthropic that **connects agents to external tools**, databases, and data sources. The tools run **outside the harness**, as a separate program on the same machine or a remote server, and any harness can connect to them.
+- **Skills** solve the second. Skills are **reusable instruction sets** or action flows that extend what an AI can do for specific projects or repetitive tasks, either triggered manually or picked up automatically when relevant. The instructions are kept in **separate files**, and the LLM only sees a one-line description of each, until it **needs the full instructions**.
+
+### The Kitchen Analogy
+
+To oversimplify, think of the agent as a **cook**:
+
+- **Tools:** the equipment to prepare a dish, like knives, pots and a stove.
+- **MCP:** for ingredients you can't easily make at home, like bacon that needs a smoker, you order from a butcher through a delivery app. The app shows you what they sell, with options like thick or thin cut, and brings back the bacon for you to cook with. Every shop on the app uses the same menu format and ordering flow, so you can order from any of them. In other words, MCP is a **standard business arrangement**: providers list what they offer, and any customer can request it using the same standard protocol. The butcher is the **MCP server**, and the delivery app is the **MCP client**, which handles the communication for you.
+- **Skills:** the recipe: which tools to use, in what order, with what ingredients. The cook only pulls out a recipe **when cooking that dish**.
+
+The diagram below puts it all together.
+
+<KitchenAnalogy />
+
+### Overview
+
+Using our isEven() problem as an example, we can see how these concepts are different in the diagram and table below.
+
+<ToolsMcpSkills />
+
+<figure class="captioned-table">
+
+| | Tools | MCP | Skills |
+|---|---|---|---|
+| In one line | What the agent **can do** | A **standard way** to plug in tools from elsewhere | **Know-how**: when and how to use what it can do |
+| What the LLM sees | Each tool's schema (name, description, parameters) | The same schemas, fetched from the server with `tools/list` | Each skill's name and description, then the full instructions once loaded |
+| Who runs the code | **The agent loop** | **The MCP server**, when the loop sends `tools/call` | **Nobody**, unless the skill bundles a script |
+| Where it lives | A **function** in the harness | A **separate server**, local or remote | A **folder** with a `SKILL.md` |
+| Can other harnesses reuse it? | **No**, it has to be copy-pasted | **Yes**, any harness that supports MCP can connect | **Yes**, any harness that supports Agent Skills |
+| In this project | `text_to_number`, `is_even` (and a decoy `get_weather`) in `agent.py` | `mcp_server.py` | `skills/` (`parity-check`, `roman-numerals`, and a decoy `haiku`) |
+
+<figcaption>Tools are what the agent can do, MCP is a standard way to plug in more of them, and skills are the know-how.</figcaption>
+</figure>
+
+## Experiment: How do they compare?
+
+To illustrate the concepts we have discussed earlier, we have prepared six modes:
+
+1. **LLM:** the plain model, with **no memory and no tools**. It answers from the question alone.
+2. **Chatbot:** the LLM plus **chat history**, so it remembers the conversation, but still has no tools.
+3. **Agentic Workflow:** **fixed steps defined by code**. The LLM extracts the number, then the code runs `text_to_number()` and `is_even()`.
+4. **Agent:** the **LLM decides which tools to call** (`text_to_number`, `is_even`, and a decoy `get_weather`), and loops until it has an answer.
+5. **Agent + MCP:** the same agent, but the tools live on a **separate MCP server**, outside the harness.
+6. **Agent + Skills:** **no `is_even` tool**. Instead, the LLM can load **skills** (`parity-check`, `roman-numerals`, and a decoy `haiku`) that tell it how to work out the answer itself.
+
+All six modes use the **same model** (Qwen 3.5 2B, temperature 0, fixed seed), and answer the **same eight questions**, each followed by "Why?".
+
+Try it in the playground below: pick a mode, pick a question, then follow up with "Why?".
+
+<Playground />
+
+## Evaluating the results
+
+How do we know which mode is the **best**? **Getting the right answer isn't enough**. The system can be right by luck, or right but unable to explain itself. So we ran every mode on the same eight questions, each followed by a "Why?" for explanation, and checked four things.
+
+### What we measure
+
+The table below shows what we check.
+
+<figure class="captioned-table">
+
+| Measure | Question |
+|---|---|
+| **Accuracy** | Does it get the even check right? |
+| **Tool calls** | Are the right tools called in the right order? |
+| **Faithfulness** | Is the "Why?" reply correct? |
+| **Cost** | How many LLM calls, and how long does it take? |
+
+<figcaption>The four things we check for each mode.</figcaption>
+</figure>
+
+### Scorecard
+
+The table below shows how each mode did on the 8 questions.
+
+<figure class="captioned-table">
+
+| Mode | Accuracy | Tool calls | Faithfulness | LLM calls | Time |
+|---|---|---|---|---|---|
+| LLM | 5/8 | — | — | 1 | 3.8 s |
+| Chatbot | 5/8 | — | 5/8 | 1 | 3.0 s |
+| Agentic Workflow | 6/8 | 6/8 | — | 1 | 2.9 s |
+| Agent | 6/8 | **7/8** | **8/8** | 2.1 | 13.8 s |
+| Agent + MCP | **7/8** | **7/8** | **8/8** | 2.1 | 17.7 s |
+| Agent + Skills | 3/8 | 6/8 | 4/8 | 2.4 | 15.6 s |
+
+<figcaption>A dash (—) means the mode isn't built for it: only modes with tools can call them, and only modes with memory can answer a follow-up. An answer only counts as accurate if it starts with True or False (or yes or no), as the prompt asks. LLM calls and time are averages per question (not counting the "Why?" follow-up), on a laptop CPU.</figcaption>
+</figure>
+
+### What we learned
+
+**Right answer, wrong path.** Look closer at how the agentic workflow handled "is XLII even?". Its LLM step read XLII as **12**, not 42. Since 12 is also even, the final answer was still right, **by pure luck**, as shown below. This is why we check the **tool calls**, not just the answer. For "is 1,000,001 even?", the same step answered the question ("odd") instead of extracting the number, and the code couldn't parse it.
+
+<RightAnswerWrongPath />
+
+**Agents might be correct, but they don’t always follow instructions.** The **Agent** and **Agent + MCP** modes never gave a wrong answer, but they sometimes ignored the "True or False" format. Asked "what about seven?", the agent replied "Seven is False.". For "is XLII even?", there's no tool for Roman numerals, so when `text_to_number` failed, the agent answered from its own knowledge: right, but **unchecked**. On the bright side, they **explained every answer correctly** when asked "Why?".
+
+**Consistent isn't the same as correct.** The chatbot sticks to its answers, even the wrong ones. Asked why negative three hundred and forty eight million isn't even, it explained that "negative numbers are not even; they are odd". **Confidently wrong is still wrong**, which is why we check for faithfulness too.
+
+**Skills need a smarter model.** Agent + Skills did the worst, with 3/8. Without an `is_even` tool, the 2B model had to follow the `parity-check` instructions and do the maths itself, and it couldn't. For 42, it loaded `parity-check`, answered **False**, then explained that 42 ends in 2, so it's **True**. For 3.5, it got the right answer for the wrong reason: "its last digit is 5". With a model this small, a tool is safer than instructions.
+
+**Agents are slow.** The agent modes take **about 4 to 6 times longer** than the rest. Most of it is the first LLM call, which has to read all the tool descriptions before deciding anything (about 10 s of 14 s). MCP adds about 4 s more, to start the server and list its tools. The cost is also **unpredictable**: Agent + Skills took **27 seconds** on XLII, loading the same skill twice. For comparison, `x % 2 == 0` takes about **54 nanoseconds**, which makes our agent roughly **250 million times slower**, for a worse score.
+
+## Do It Yourself
+
+### Prerequisites
+
+To try more questions and play around with it, you can **run the agent yourself**. Good news: unlike last time, you **don't need to train a model from scratch**. Here's what you need:
+
+- **Python 3.12**
+- [Ollama](https://ollama.com) 
+
+Install the dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+Pull the model. You can use any model by changing `OLLAMA_MODEL` in `agent.py`, but to replicate the result in this post, use Qwen 3.5 2B. It's free, about 2.7 GB, small enough to run on a laptop CPU, faster if you have a GPU.
+```bash
+ollama pull qwen3.5:2b
+```
+
+Then start the app:
+
+```bash
+chainlit run app.py
+```
+
+It opens at `http://localhost:8000`. Pick a mode from the dropdown at the top left.
+
+All the examples in this post use temperature 0 and a fixed seed, so with the same model you should get **similar answers** to the playground above, but not always identical ones. 
+
+## Conclusion
+
+So, did we fix the problems from the last post? Mission accomplished. Mostly. Along the way, we learned:
+
+- **LLM:** a brain in a jar. Text in, text out, **no memory**.
+- **Chatbot:** an LLM with **memory**, which is just the chat history.
+- **Agentic workflow:** the LLM is **one step in a path defined by code**. Predictable, fast, and great for **well-defined tasks**.
+- **Agent:** an LLM that **picks its own tools, in a loop**, inside a harness. Flexible, but **slower and harder to predict**.
+- **Tools, MCP and skills:** what the agent **can do**, tools that live **outside the harness** behind a standard protocol, and **know-how** that's only loaded when needed.
+
+Strip away the hype, and an agent is just **an LLM calling tools in a loop**: about 20 lines of code. No magic.
+
+And the real lesson, once again: **please don't use AI for isEven()**. `x % 2 == 0` is 250 million times faster, never wrong, and doesn't need a 2.7 GB brain.
+
+See you in 2032, when we write isEven() with whatever comes next.

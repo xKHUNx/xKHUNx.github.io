@@ -1,0 +1,81 @@
+---
+// The agent loop as implemented, with the Think / Act / Observe icons from TaoLoop on the matching steps
+import { BRAIN, WRENCH, EYE } from './icons';
+
+const I = 24;           // icon size
+const S = I / 256;      // icons are drawn on a 256x256 grid
+const icon = (x: number, y: number) => `translate(${x - I / 2},${y - I / 2}) scale(${S})`;
+const OBS = { x: 282, y: 275 };  // the Observe step, sitting on the arrow back to the chat history
+---
+
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 780 335" role="img" aria-labelledby="loop-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="loop-title">The agent loop: the user's message goes into the chat history, and the LLM reads it (think). If the LLM asks for a tool, the code runs it (act) and the result goes back into the chat history (observe), then the loop repeats. When the LLM stops asking for tools, its final answer is saved to the chat history and returned to the user. If MAX_STEPS rounds pass first, the loop gives up.</title>
+      <defs>
+        <marker id="loop-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+        <marker id="loop-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head-accent" />
+        </marker>
+      </defs>
+
+      <!-- User -->
+      <rect class="d-box" x="40" y="20" width="150" height="50" rx="6" />
+      <text class="d-label" x="115" y="50" text-anchor="middle">User</text>
+
+      <path class="d-arrow" d="M115,70 V128" marker-end="url(#loop-head)" />
+
+      <!-- Chat history -->
+      <rect class="d-box" x="40" y="130" width="150" height="50" rx="6" />
+      <text class="d-label" x="115" y="160" text-anchor="middle">Chat history</text>
+
+      <path class="d-arrow" d="M190,155 H258" marker-end="url(#loop-head)" />
+
+      <!-- Think -->
+      <rect class="d-box-accent" x="260" y="130" width="130" height="50" rx="10" />
+      <g style="fill: var(--accent)" transform={icon(288, 155)} set:html={BRAIN} />
+      <text class="d-label" x="340" y="152" text-anchor="middle">LLM</text>
+      <text class="d-sub" x="340" y="170" text-anchor="middle">Think</text>
+
+      <path class="d-arrow" d="M390,155 H448" marker-end="url(#loop-head)" />
+
+      <polygon class="d-box" points="520,115 590,155 520,195 450,155" />
+      <text class="d-label" x="520" y="160" text-anchor="middle">Tool call?</text>
+
+      <!-- Act -->
+      <path class="d-arrow-accent" d="M520,195 V248" marker-end="url(#loop-head-accent)" />
+      <text class="d-accent-text" x="532" y="227">yes</text>
+
+      <rect class="d-box-call" x="450" y="250" width="140" height="50" rx="6" />
+      <g style="fill: var(--call)" transform={icon(476, 275)} set:html={WRENCH} />
+      <text class="d-label" x="532" y="272" text-anchor="middle">Run tool</text>
+      <text class="d-sub" x="532" y="290" text-anchor="middle">Act</text>
+
+      <!-- Observe -->
+      <path class="d-arrow-accent" d="M450,275 H115 V182" marker-end="url(#loop-head-accent)" />
+      <circle class="d-box" cx={OBS.x} cy={OBS.y} r="20" />
+      <g style="fill: var(--text-muted)" transform={icon(OBS.x, OBS.y)} set:html={EYE} />
+      <text class="d-accent-text" x={OBS.x} y={OBS.y + 40} text-anchor="middle">Observe: result added to chat history</text>
+
+      <!-- Final answer -->
+      <path class="d-arrow" d="M590,155 H638" marker-end="url(#loop-head)" />
+      <text class="d-label" x="614" y="145" text-anchor="middle">no</text>
+
+      <rect class="d-box" x="640" y="130" width="130" height="50" rx="6" />
+      <text class="d-label" x="705" y="152" text-anchor="middle">Final answer</text>
+      <text class="d-sub" x="705" y="170" text-anchor="middle">saved to chat history</text>
+
+      <path class="d-arrow" d="M705,130 V45 H192" marker-end="url(#loop-head)" />
+      <text class="d-sub" x="450" y="37" text-anchor="middle">reply</text>
+
+      <!-- MAX_STEPS exit -->
+      <path class="d-arrow" d="M590,275 H638" marker-end="url(#loop-head)" style="stroke-dasharray: 5 4" />
+      <rect class="d-box" x="640" y="250" width="130" height="50" rx="6" style="stroke-dasharray: 5 4" />
+      <text class="d-label" x="705" y="272" text-anchor="middle">Gave up</text>
+      <text class="d-sub" x="705" y="290" text-anchor="middle">MAX_STEPS reached</text>
+    </svg>
+  </div>
+  <figcaption>The agent loop in our harness: the LLM thinks, the code acts by running a tool, and the result is observed in the next round, until the LLM gives a final answer or MAX_STEPS is reached.</figcaption>
+</figure>

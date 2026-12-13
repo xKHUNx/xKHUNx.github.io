@@ -1,0 +1,84 @@
+---
+// The same number, written four ways. A decision tree only reads the exact format it was
+// trained on; an agent understands all of them and gives the same answer.
+import { TREE, ROBOT } from './icons';
+
+const S = 30 / 256;
+const INPUTS = ['42', 'forty-two', 'XLII', 'Is 42 even?'];
+const CHIP = { x: 30, w: 160, h: 32 };
+const MODEL = { x: 300, w: 170, h: 52 };
+const OUT = { x: 540, w: 110, h: 40 };
+
+const panels = [
+  { top: 10, zone: 'Predictive AI', label: 'Decision tree', icon: TREE, color: 'var(--call)', box: 'd-box-call', note: 'Exact format only', accepts: (k: number) => k === 0 },
+  { top: 232, zone: 'Agentic AI', label: 'Agent', icon: ROBOT, color: 'var(--accent)', box: 'd-box-accent', note: 'Any wording works', accepts: () => true },
+].map((p) => {
+  const mid = p.top + 119;
+  // When several arrows reach the model, spread their ends along its edge so the heads don't pile up
+  const spread = INPUTS.filter((_, k) => p.accepts(k)).length > 1;
+  const chips = INPUTS.map((text, k) => {
+    const cy = p.top + 56 + k * 42;
+    const ok = p.accepts(k);
+    const x0 = CHIP.x + CHIP.w + 2;
+    const x1 = MODEL.x - 4;
+    const y1 = spread ? mid + (k - (INPUTS.length - 1) / 2) * 12 : mid;
+    // A rejected input's arrow stops partway, with a cross
+    const t = ok ? 1 : 0.45;
+    return { text, cy, ok, x0, y0: cy, x: x0 + (x1 - x0) * t, y: cy + (y1 - cy) * t };
+  });
+  return { ...p, mid, chips };
+});
+---
+
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 680 452" role="img" aria-labelledby="flex-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="flex-title">The same number written four ways: 42, forty-two, XLII, and "Is 42 even?". Predictive AI: a decision tree only reads 42, the exact format it was trained on, and answers Even; the other three are rejected. Agentic AI: an agent understands all four and answers Even every time.</title>
+      <defs>
+        <marker id="flex-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+      </defs>
+
+      {panels.map((p) => (
+        <>
+          <rect class="d-zone" x="10" y={p.top} width="660" height="212" rx="10" />
+          <text class="d-zone-label" x="24" y={p.top + 20}>{p.zone}</text>
+
+          {p.chips.map((c) => (
+            <>
+              <rect
+                class="d-box"
+                x={CHIP.x}
+                y={c.cy - CHIP.h / 2}
+                width={CHIP.w}
+                height={CHIP.h}
+                rx="6"
+                style={c.ok ? undefined : 'fill: none; stroke-dasharray: 4 3'}
+              />
+              <text class={c.ok ? 'd-label' : 'd-sub'} x={CHIP.x + CHIP.w / 2} y={c.cy + 5} text-anchor="middle" style="font-size: 13px">{c.text}</text>
+              {c.ok ? (
+                <path class="d-arrow" d={`M${c.x0},${c.y0} L${c.x},${c.y}`} marker-end="url(#flex-head)" />
+              ) : (
+                <>
+                  <path class="d-arrow" d={`M${c.x0},${c.y0} L${c.x},${c.y}`} stroke-dasharray="4 3" />
+                  <text class="d-sub" x={c.x + 8} y={c.y + 5}>✗</text>
+                </>
+              )}
+            </>
+          ))}
+
+          <rect class={p.box} x={MODEL.x} y={p.mid - MODEL.h / 2} width={MODEL.w} height={MODEL.h} rx="10" />
+          <g style={`fill: ${p.color}`} transform={`translate(${MODEL.x + 14},${p.mid - 15}) scale(${S})`} set:html={p.icon} />
+          <text class="d-label" x={MODEL.x + 100} y={p.mid + 5} text-anchor="middle">{p.label}</text>
+
+          <path class="d-arrow" d={`M${MODEL.x + MODEL.w + 2},${p.mid} H${OUT.x - 4}`} marker-end="url(#flex-head)" />
+          <rect class="d-box" x={OUT.x} y={p.mid - OUT.h / 2} width={OUT.w} height={OUT.h} rx="6" />
+          <text class="d-label" x={OUT.x + OUT.w / 2} y={p.mid + 5} text-anchor="middle">Even</text>
+          <text class="d-accent-text" x={OUT.x + OUT.w / 2} y={p.mid + 46} text-anchor="middle">{p.note}</text>
+        </>
+      ))}
+    </svg>
+  </div>
+  <figcaption>The decision tree only accepts the exact format it was trained on. The agent understands the same number however it's written.</figcaption>
+</figure>

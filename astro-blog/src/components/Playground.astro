@@ -1,0 +1,523 @@
+---
+// Replays recorded DeepEven runs (is-even/experiments/record_demo.py), like the Chainlit app:
+// pick a mode from the dropdown, pick a question, then ask "Why?", then replay.
+import data from '../data/deepeven-runs.json';
+
+const payload = {
+  meta: data.meta,
+  modes: data.modes,
+  inputs: data.inputs,
+  prompts: data.prompts,
+  runs: data.runs,
+  sources: data.sources,
+};
+// Safe to put inside a <script> tag
+const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<div class="pg">
+  <script type="application/json" class="pg-data" set:html={json} />
+  <noscript><p class="pg-foot">This playground needs JavaScript.</p></noscript>
+</div>
+
+<style is:global>
+  .pg {
+    margin: 2em 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-card);
+    padding: 16px;
+    font-family: var(--sans);
+    font-size: 15px;
+  }
+  .pg-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pg-label {
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .pg-btn {
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .pg-btn:hover { border-color: var(--accent-2); }
+  .pg-btn[aria-pressed='true'] {
+    background: var(--accent-pale);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .pg-btn:disabled { opacity: 0.45; cursor: default; }
+  .pg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .pg-log {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 140px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--bg);
+  }
+  .pg-empty { color: var(--text-faint); margin: auto; text-align: center; }
+  .pg-user, .pg-bot {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .pg-user { align-self: flex-end; background: var(--accent); color: #fff; }
+  .pg-bot { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border); }
+  .pg-bot.pg-long { max-height: 9.5em; overflow: hidden; position: relative; }
+  .pg-bot.pg-long::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3em;
+    background: linear-gradient(transparent, var(--bg-card));
+  }
+  .pg-more { align-self: flex-start; font-size: 13px; padding: 2px 10px; }
+  .pg-verdict { font-size: 13px; color: var(--text-muted); align-self: flex-start; margin-top: -4px; }
+
+  .pg-step {
+    align-self: flex-start;
+    max-width: 100%;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-left: 2px solid var(--accent-2);
+    padding: 2px 0 2px 10px;
+    overflow-wrap: anywhere;
+  }
+  .pg-step b { color: var(--text); font-weight: 600; }
+  .pg-step details summary { cursor: pointer; }
+  .pg-step pre {
+    margin: 6px 0 0;
+    padding: 8px;
+    max-height: 16em;
+    overflow: auto;
+    white-space: pre-wrap;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .pg-typing { align-self: flex-start; color: var(--text-faint); font-family: var(--mono); font-size: 12.5px; }
+  .pg-typing::after { content: '…'; animation: pg-blink 1s steps(2) infinite; }
+  @keyframes pg-blink { 50% { opacity: 0; } }
+  .pg-enter { animation: pg-in 0.25s ease-out; }
+  @keyframes pg-in { from { opacity: 0; transform: translateY(4px); } }
+
+  .pg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .pg-seen { margin-top: 12px; font-size: 14px; }
+  .pg-seen summary { cursor: pointer; color: var(--text-muted); }
+  .pg-seen h4 { margin: 12px 0 4px; font-size: 13px; color: var(--text-muted); font-family: var(--sans); }
+  .pg-seen pre {
+    margin: 0;
+    padding: 10px 12px;
+    white-space: pre-wrap;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .pg-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .pg-tab {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .pg-tab:hover { border-color: var(--accent-2); color: var(--text); }
+  .pg-tab[aria-selected='true'] { border-color: var(--accent); color: var(--accent); }
+  .pg-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pg-note { margin: 0 0 6px; font-size: 13.5px; color: var(--text-muted); }
+  .pg-panel pre { max-height: 22em; overflow: auto; }
+  .pg-seen ul { margin: 0; padding-left: 1.2em; }
+  .pg-seen li { margin: 2px 0; }
+  .pg-seen code { font-size: 12.5px; }
+
+  .pg-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .pg-head .pg-label { width: auto; }
+  .pg-select {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .pg-select:hover { border-color: var(--accent-2); }
+  .pg-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pg-actions .pg-label { margin-bottom: -2px; }
+
+  .pg-foot { margin: 12px 0 0; font-size: 12.5px; color: var(--text-faint); }
+
+  /* Expanded: the playground moves into a full-window dialog */
+  .pg-expand { margin-left: auto; font-size: 13px; }
+  .pg-hole { margin: 2em 0; }
+  .pg-dialog {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--bg-card);
+    color: var(--text);
+  }
+  .pg-dialog > .pg {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 20px;
+    border: 0;
+    border-radius: 0;
+    overflow-y: auto;
+    font-size: 16px;
+  }
+  .pg-dialog .pg-log { flex: 1 0 auto; }
+  .pg-dialog * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  /* Wide screens: chat on the left, what the model could see on the right */
+  @media (min-width: 900px) {
+    .pg-dialog > .pg {
+      display: grid;
+      grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 3fr) minmax(0, 2fr);
+      column-gap: 24px;
+      overflow: hidden;
+    }
+    .pg-dialog .pg-head { grid-area: 1 / 1 / 2 / 3; }
+    .pg-dialog .pg-log { grid-area: 2 / 1; overflow-y: auto; }
+    .pg-dialog .pg-actions { grid-area: 3 / 1; }
+    .pg-dialog .pg-foot { grid-area: 4 / 1; }
+    .pg-dialog .pg-seen { grid-area: 2 / 2 / 5 / 3; margin: 0; padding-right: 8px; overflow-y: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-enter, .pg-typing::after { animation: none; }
+  }
+</style>
+
+<script>
+  type Event =
+    | { type: 'llm'; content: string; tool_calls: { name: string; args: Record<string, unknown> }[] }
+    | { type: 'step'; title: string; detail: string };
+  type Turn = { user: string; events: Event[]; answer: string };
+  type Run = {
+    mode: string;
+    input: string;
+    verdict: 'ok' | 'wrong' | 'unclear';
+    turns: Turn[];
+    tools: { name: string; description: string }[];
+    skills: { name: string; description: string }[];
+  };
+  type Data = {
+    meta: { model: string; temperature: number; seed: number; recorded: string };
+    modes: string[];
+    inputs: string[];
+    prompts: Record<string, string>;
+    runs: Run[];
+    // The code behind each tool, and the full text of each SKILL.md
+    sources: {
+      tools: Record<string, string>;
+      mcp_tools: Record<string, string>;
+      skills: Record<string, string>;
+    };
+  };
+
+  type Tab = { name: string; note: string; body: string };
+
+  // One button per item; the panel below shows the selected item's note and content
+  function tabs(items: Tab[]): HTMLElement {
+    const wrap = el('div', 'pg-tabbed');
+    const bar = el('div', 'pg-tabs');
+    bar.setAttribute('role', 'tablist');
+    const panel = el('div', 'pg-panel');
+    panel.setAttribute('role', 'tabpanel');
+    const buttons = items.map((item, i) => {
+      const b = button(item.name, 'pg-tab');
+      b.setAttribute('role', 'tab');
+      b.addEventListener('click', () => select(i));
+      b.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        const next = (i + step + items.length) % items.length;
+        select(next);
+        buttons[next].focus();
+      });
+      return b;
+    });
+    function select(i: number) {
+      buttons.forEach((b, j) => {
+        b.setAttribute('aria-selected', String(i === j));
+        b.tabIndex = i === j ? 0 : -1;
+      });
+      panel.replaceChildren();
+      if (items[i].note) panel.append(el('p', 'pg-note', items[i].note));
+      panel.append(el('pre', '', items[i].body));
+    }
+    bar.append(...buttons);
+    wrap.append(bar, panel);
+    select(0);
+    return wrap;
+  }
+
+  const VERDICT = { ok: '✅', wrong: '❌', unclear: '❓' } as const;
+  const VERDICT_TEXT = { ok: 'correct', wrong: 'wrong', unclear: 'not a clear True/False' } as const;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function button(text: string, cls = 'pg-btn'): HTMLButtonElement {
+    const b = el('button', cls, text);
+    b.type = 'button';
+    return b;
+  }
+
+  // One line of "what happened" between the question and the answer
+  function stepRow(ev: Event, isLast: boolean): HTMLElement | null {
+    const row = el('div', 'pg-step pg-enter');
+    if (ev.type === 'llm') {
+      if (ev.tool_calls.length) {
+        const calls = ev.tool_calls
+          .map((c) => `${c.name}(${Object.values(c.args).map((v) => JSON.stringify(v)).join(', ')})`)
+          .join(', ');
+        row.append('🧠 LLM decides to call ', Object.assign(el('b'), { textContent: calls }));
+      } else if (isLast) {
+        row.textContent = '🧠 LLM writes the answer';
+      } else {
+        row.textContent = `🧠 LLM: ${ev.content}`;
+      }
+      return row;
+    }
+    // A tool call, skill load or workflow step, as the app shows it
+    if (ev.detail.length > 90 || ev.detail.includes('\n')) {
+      const d = el('details');
+      const s = el('summary');
+      s.append(Object.assign(el('b'), { textContent: ev.title }));
+      d.append(s, el('pre', '', ev.detail));
+      row.append(d);
+    } else {
+      row.append(Object.assign(el('b'), { textContent: ev.title }), ` · ${ev.detail}`);
+    }
+    return row;
+  }
+
+  function setup(root: HTMLElement) {
+    const data: Data = JSON.parse(root.querySelector('.pg-data')!.textContent!);
+    const find = (mode: string, input: string) => data.runs.find((r) => r.mode === mode && r.input === input);
+
+    let mode = data.modes.includes('Agent') ? 'Agent' : data.modes[0];
+    let input: string | null = null;
+    let playing = 0; // bumped on every reset, so an old animation stops
+
+    // Mode dropdown, like the chat profile picker in the app. Switching mode starts a fresh chat.
+    const head = el('div', 'pg-head');
+    const label = el('label', 'pg-label', 'Mode');
+    const picker = el('select', 'pg-select');
+    picker.id = `pg-mode-${Math.random().toString(36).slice(2, 8)}`;
+    label.htmlFor = picker.id;
+    for (const m of data.modes) picker.append(Object.assign(el('option', '', m), { value: m, selected: m === mode }));
+    picker.addEventListener('change', () => {
+      mode = picker.value;
+      reset();
+    });
+    const expand = button('⤢ Expand', 'pg-btn pg-expand');
+    head.append(label, picker, expand);
+    root.append(head);
+
+    // Chat
+    const log = el('div', 'pg-log');
+    log.setAttribute('aria-live', 'polite');
+    root.append(log);
+
+    // Bottom bar: one step at a time. Questions -> Ask "Why?" -> Replay
+    const actions = el('div', 'pg-actions');
+    const askLabel = el('span', 'pg-label', 'Ask DeepEven');
+    const inputButtons = data.inputs.map((i) => {
+      const b = button(i);
+      b.addEventListener('click', async () => {
+        input = i;
+        show('busy');
+        if (await play(0)) show('why');
+      });
+      return b;
+    });
+    const why = button('Ask "Why?"');
+    why.addEventListener('click', async () => {
+      show('busy');
+      if (await play(1)) show('replay');
+    });
+    const replay = button('↻ Replay');
+    replay.addEventListener('click', reset);
+    root.append(actions);
+
+    function show(stage: 'ask' | 'busy' | 'why' | 'replay') {
+      if (stage === 'ask') actions.replaceChildren(askLabel, ...inputButtons);
+      else if (stage === 'why') actions.replaceChildren(why);
+      else if (stage === 'replay') actions.replaceChildren(replay);
+      else actions.replaceChildren();
+    }
+
+    // What the model could see
+    const seen = el('details', 'pg-seen');
+    root.append(seen);
+
+    // Expand: move the playground into a full-window dialog, and back on Close or Esc.
+    // A placeholder keeps its spot, so the page doesn't jump.
+    const dialog = el('dialog', 'pg-dialog');
+    dialog.setAttribute('aria-label', 'Playground');
+    const hole = el('div', 'pg-hole');
+    let wasOpen = false;
+    expand.addEventListener('click', () => {
+      if (dialog.open) {
+        dialog.close();
+        return;
+      }
+      hole.style.height = `${root.offsetHeight}px`;
+      root.replaceWith(hole);
+      hole.after(dialog);
+      dialog.append(root);
+      wasOpen = seen.open;
+      if (window.matchMedia('(min-width: 900px)').matches) seen.open = true;
+      expand.textContent = '✕ Close';
+      document.documentElement.style.overflow = 'hidden';
+      dialog.showModal();
+      expand.focus();
+    });
+    dialog.addEventListener('close', () => {
+      hole.replaceWith(root);
+      dialog.remove();
+      seen.open = wasOpen;
+      expand.textContent = '⤢ Expand';
+      document.documentElement.style.overflow = '';
+      expand.focus({ preventScroll: true });
+    });
+    // Keep the newest message in view when the chat scrolls
+    new MutationObserver(() => {
+      if (!dialog.open) return;
+      log.scrollTop = log.scrollHeight;
+    }).observe(log, { childList: true });
+
+    const foot = el(
+      'p',
+      'pg-foot',
+      `Recorded runs, replayed here: ${data.meta.model}, temperature ${data.meta.temperature}, seed ${data.meta.seed}. ` +
+        'Run the code yourself to ask other questions.',
+    );
+    root.append(foot);
+
+    function renderSeen() {
+      const run = data.runs.find((r) => r.mode === mode);
+      seen.hidden = !run;
+      if (!run) return;
+      seen.replaceChildren(el('summary', '', `What the model could see in ${mode} mode`));
+      seen.append(el('h4', '', mode === 'Agentic Workflow' ? 'Prompt for step 1 (the only LLM step)' : 'System prompt'));
+      seen.append(el('pre', '', data.prompts[mode]));
+      const code = mode === 'Agent + MCP' ? data.sources.mcp_tools : data.sources.tools;
+      if (run.tools.length) {
+        seen.append(
+          el('h4', '', mode === 'Agent + MCP' ? 'MCP tools (from tools/list), and their code on the server' : 'Tools, and their code'),
+          tabs(run.tools.map((t) => ({ name: t.name, note: t.description, body: code[t.name] ?? '' }))),
+        );
+      } else if (mode === 'Agentic Workflow') {
+        // No tools for the LLM, but the code still runs these two after the LLM step
+        seen.append(
+          el('h4', '', 'Tools: none for the LLM. The code calls these itself, in this order'),
+          tabs(['text_to_number', 'is_even'].map((name) => ({ name, note: '', body: code[name] ?? '' }))),
+        );
+      } else {
+        seen.append(el('h4', '', 'Tools'), el('p', '', 'None.'));
+      }
+      if (run.skills.length) {
+        seen.append(
+          el('h4', '', 'Skills: only the descriptions are in the prompt, until the LLM loads one with load_skill'),
+          tabs(run.skills.map((s) => ({ name: s.name, note: s.description, body: data.sources.skills[s.name] ?? '' }))),
+        );
+      }
+    }
+
+    // A fresh chat in the current mode
+    function reset() {
+      playing++;
+      input = null;
+      log.replaceChildren(el('p', 'pg-empty', `${mode} mode. Pick a question below to replay what happened.`));
+      renderSeen();
+      show('ask');
+    }
+
+    // Plays one turn; false if a reset interrupted it
+    async function play(t: number): Promise<boolean> {
+      const id = ++playing;
+      const run = find(mode, input!);
+      if (!run) return false;
+      const turn = run.turns[t];
+      if (t === 0) log.replaceChildren();
+      log.append(el('div', 'pg-user pg-enter', turn.user));
+
+      for (let k = 0; k < turn.events.length; k++) {
+        const typing = el('div', 'pg-typing', 'thinking');
+        log.append(typing);
+        await sleep(650);
+        typing.remove();
+        if (id !== playing) return false;
+        const row = stepRow(turn.events[k], k === turn.events.length - 1);
+        if (row) log.append(row);
+      }
+      if (!turn.events.length) await sleep(400);
+      if (id !== playing) return false;
+
+      const bot = el('div', 'pg-bot pg-enter', turn.answer || '(empty reply)');
+      log.append(bot);
+      // Only collapse real rambles; short errors (~400 chars) stay fully visible
+      if (turn.answer.length > 1000) {
+        bot.classList.add('pg-long');
+        const more = button('Show all', 'pg-btn pg-more');
+        more.addEventListener('click', () => {
+          bot.classList.remove('pg-long');
+          more.remove();
+        });
+        log.append(more);
+      }
+      if (t === 0) log.append(el('div', 'pg-verdict', `${VERDICT[run.verdict]} ${VERDICT_TEXT[run.verdict]}`));
+      return true;
+    }
+
+    reset();
+  }
+
+  document.querySelectorAll<HTMLElement>('.pg').forEach(setup);
+</script>

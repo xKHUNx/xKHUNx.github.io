@@ -152,7 +152,8 @@ const shortDate = date.toLocaleDateString('en-GB', {
         h.id = h.textContent!.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       }
       const li = document.createElement('li');
-      if (h.tagName === 'H3') li.style.paddingLeft = '12px';
+      // Subsections are indented under their section (styled in global.css)
+      if (h.tagName === 'H3') li.className = 'toc-sub';
       const a = document.createElement('a');
       a.href = `#${h.id}`;
       a.textContent = h.textContent;
@@ -174,8 +175,18 @@ const shortDate = date.toLocaleDateString('en-GB', {
         }
       }
       ul.querySelectorAll('li').forEach(li => li.classList.remove('active'));
-      if (active) {
-        ul.querySelector(`a[href="#${active.id}"]`)?.parentElement?.classList.add('active');
+      const li = active && ul.querySelector(`a[href="#${active.id}"]`)?.parentElement;
+      if (li) {
+        li.classList.add('active');
+        // Keep the active item in view when the contents are taller than the screen.
+        // Scrolls only the contents box, never the page.
+        const box = li.closest('.toc-sticky') as HTMLElement | null;
+        if (box && box.scrollHeight > box.clientHeight) {
+          const top = li.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+          if (top < box.scrollTop || top + li.offsetHeight > box.scrollTop + box.clientHeight) {
+            box.scrollTop = top - box.clientHeight / 3;
+          }
+        }
       }
     }
     window.addEventListener('scroll', updateActiveToc, { passive: true });

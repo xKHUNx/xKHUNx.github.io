@@ -1,0 +1,201 @@
+---
+// What goes into the LLM and what comes out, for each stage: LLM, chatbot, tools, workflow, agent,
+// plus a follow-up "Why?" for the workflow and the agent.
+// Every variant uses the same layout: Input column, LLM, Output column, one row per LLM call.
+interface Props {
+  variant: 'llm' | 'chatbot' | 'tools' | 'workflow' | 'agent' | 'workflowWhy' | 'agentWhy';
+}
+const { variant } = Astro.props;
+const head = `io-head-${variant}`;
+
+// tool: a line listing the tools the LLM is given, drawn in the tool colour
+type Line = { text: string; new?: boolean; tool?: boolean };
+type Row = { input: Line[]; output: string; call?: boolean };
+
+const Q = 'User: Is negative two even?';
+const T2N = 'text_to_number("negative two")';
+const TOOLS = 'Tools: text_to_number, is_even';
+// The workflow's real reply to "Why?" (qwen3.5:2b, temperature 0): it makes up a number
+const WHY_REPLY = '1';
+
+const rowsByVariant: Record<Props['variant'], Row[]> = {
+  llm: [
+    { input: [{ text: Q, new: true }], output: '“Yes”' },
+    { input: [{ text: 'User: Why?', new: true }], output: '“Why what?”' },
+  ],
+  chatbot: [
+    {
+      input: [{ text: Q }, { text: 'LLM: Yes' }, { text: 'User: Why?', new: true }],
+      output: '“Because −2 is divisible by 2”',
+    },
+  ],
+  tools: [
+    {
+      input: [{ text: TOOLS, new: true, tool: true }, { text: Q, new: true }],
+      output: T2N,
+      call: true,
+    },
+  ],
+  workflow: [{ input: [{ text: Q, new: true }], output: '“negative two”' }],
+  // The tool list goes in on every round, but is only new (bold) in the first
+  agent: [
+    { input: [{ text: TOOLS, new: true, tool: true }, { text: Q, new: true }], output: T2N, call: true },
+    {
+      input: [{ text: TOOLS, tool: true }, { text: Q }, { text: `LLM: ${T2N}`, new: true }, { text: 'Tool: −2', new: true }],
+      output: 'is_even(-2)',
+      call: true,
+    },
+    {
+      input: [
+        { text: TOOLS, tool: true },
+        { text: Q },
+        { text: `LLM: ${T2N}` },
+        { text: 'Tool: −2' },
+        { text: 'LLM: is_even(-2)', new: true },
+        { text: 'Tool: True', new: true },
+      ],
+      output: '“Yes, it’s even.”',
+    },
+  ],
+  // No memory and a fixed first step: the LLM is told to copy a number out of "Why?"
+  workflowWhy: [{ input: [{ text: 'User: Why?', new: true }], output: `“${WHY_REPLY}”` }],
+  // The whole history goes in, so the agent can explain its earlier answer
+  agentWhy: [
+    {
+      input: [
+        { text: TOOLS, tool: true },
+        { text: Q },
+        { text: `LLM: ${T2N}` },
+        { text: 'Tool: −2' },
+        { text: 'LLM: is_even(-2)' },
+        { text: 'Tool: True' },
+        { text: 'LLM: Yes, it’s even.' },
+        { text: 'User: Why?', new: true },
+      ],
+      output: '“Because −2 is divisible by 2”',
+    },
+  ],
+};
+
+const titles = {
+  llm: 'Two separate calls to the LLM. Input "Is negative two even?", output "Yes". Then input "Why?", output "Why what?", because the LLM does not remember the first question.',
+  chatbot: 'A chatbot sends the chat history with the new message. Input: "Is negative two even?", "Yes", and "Why?". Output: "Because -2 is divisible by 2".',
+  tools: 'With tools, the LLM can output a tool call instead of text. Input: the list of tools, text_to_number and is_even, and the question "Is negative two even?". Output: the tool call text_to_number("negative two").',
+  workflow: 'An agentic workflow. Input "Is negative two even?", output "negative two". Then code runs text_to_number("negative two"), which gives -2, and is_even(-2), which gives True.',
+  workflowWhy: 'An agentic workflow given the follow-up "Why?". Its first step, the LLM, is told to copy the number from the message, and replies "1", a number nobody asked about. Then the code runs text_to_number("1"), which gives 1, and is_even(1), which gives False.',
+  agentWhy: 'An agent given the follow-up "Why?". The tools and the whole chat history go in: the question, both tool calls and their results, and its answer "Yes, it is even.". It outputs "Because -2 is divisible by 2".',
+  agent: 'An agent, three rounds of the loop. Each round, the list of tools, text_to_number and is_even, and the whole chat history go in. Round 1 outputs the tool call text_to_number("negative two"). Round 2 has that call and its result, -2, in the history, and outputs the tool call is_even(-2). Round 3 has that call and its result, True, in the history, and outputs the answer "Yes, it is even."',
+};
+
+const captions = {
+  llm: "An LLM has no state of its own, it keeps nothing between calls, so each call starts fresh. When asked “Why?”, it has no idea what the previous question was.",
+  chatbot: "The chatbot sends the chat history along with the new message (in bold), so the LLM knows what “Why?” is about.",
+  tools: "The list of tools goes in with the question, and the LLM replies with a tool call request instead of an answer.",
+  workflow: "The LLM only extracts the number. The code executes the tool.",
+  workflowWhy: "The workflow runs the same steps even for “Why?”. Since there's no number to extract, so the LLM makes one up, and the code checks it anyway.",
+  agent: "The agent calls the LLM three times. Each round, the previous tool call and its result are added to the input (new lines in bold), until the LLM has enough to answer.",
+  agentWhy: "The agent sends the whole chat history, including its tool calls and their results, so it can explain its earlier answer.",
+};
+
+// Layout: same columns and sizes in every variant
+const IN = { x: 20, w: 260 };
+const LLM = { x: 350, w: 120 };
+const OUT = { x: 540, w: 260 };
+const LINE = 22;
+const GAP = 16;
+const TOP = 44;
+const boxH = (n: number) => Math.max(44, 20 + LINE * n);
+
+let y = TOP;
+const rows = rowsByVariant[variant].map((r) => {
+  const h = boxH(r.input.length);
+  const cy = y + h / 2;
+  const laid = { ...r, y, h, cy };
+  y += h + GAP;
+  return laid;
+});
+// Workflow only: a row of code steps after the LLM call
+const hasCode = variant === 'workflow' || variant === 'workflowWhy';
+const codeY = y + 8;
+const codeCy = codeY + 38;
+const height = hasCode ? codeY + 84 : y - GAP + 8;
+---
+
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox={`0 0 820 ${height}`} role="img" aria-labelledby={`io-title-${variant}`} xmlns="http://www.w3.org/2000/svg">
+      <title id={`io-title-${variant}`}>{titles[variant]}</title>
+      <defs>
+        <marker id={head} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+      </defs>
+
+      <text class="d-sub" x={IN.x + IN.w / 2} y="30" text-anchor="middle">Input</text>
+      <text class="d-sub" x={OUT.x + OUT.w / 2} y="30" text-anchor="middle">Output</text>
+
+      {rows.map((r) => (
+        <>
+          <rect class="d-box" x={IN.x} y={r.y} width={IN.w} height={r.h} rx="6" />
+          {r.input.map((l, k) => (
+            <text
+              class={l.new ? 'd-label' : 'd-sub'}
+              x={IN.x + 16}
+              y={r.cy - ((r.input.length - 1) * LINE) / 2 + k * LINE + 5}
+              style={l.tool ? 'font-size: 13px; fill: var(--call)' : 'font-size: 13px'}
+            >
+              {l.text}
+            </text>
+          ))}
+          <path class="d-arrow" d={`M${IN.x + IN.w + 2},${r.cy} H${LLM.x - 4}`} marker-end={`url(#${head})`} />
+          <rect class="d-box-accent" x={LLM.x} y={r.cy - 22} width={LLM.w} height="44" rx="10" />
+          <text class="d-label" x={LLM.x + LLM.w / 2} y={r.cy + 5} text-anchor="middle">LLM</text>
+          <path class="d-arrow" d={`M${LLM.x + LLM.w + 2},${r.cy} H${OUT.x - 4}`} marker-end={`url(#${head})`} />
+          <rect class={r.call ? 'd-box-call' : 'd-box'} x={OUT.x} y={r.cy - 22} width={OUT.w} height="44" rx="6" />
+          <text
+            class={r.call ? 'd-label d-mono' : 'd-label'}
+            x={OUT.x + OUT.w / 2}
+            y={r.cy + 5}
+            text-anchor="middle"
+            style="font-size: 13px"
+          >
+            {r.output}
+          </text>
+        </>
+      ))}
+
+      {variant === 'workflow' && (
+        <>
+          <rect class="d-zone" x="10" y={codeY - 6} width="800" height="78" rx="10" />
+          <text class="d-zone-label" x="22" y={codeY + 8}>THEN THE CODE RUNS</text>
+          <rect class="d-box-call" x={IN.x} y={codeCy - 22} width={IN.w} height="44" rx="6" />
+          <text class="d-label d-mono" x={IN.x + IN.w / 2} y={codeCy + 5} text-anchor="middle" style="font-size: 13px">{T2N}</text>
+          <path class="d-arrow" d={`M${IN.x + IN.w + 2},${codeCy} H${LLM.x - 4}`} marker-end={`url(#${head})`} />
+          <text class="d-sub" x={(IN.x + IN.w + LLM.x) / 2} y={codeCy - 8} text-anchor="middle">−2</text>
+          <rect class="d-box-call" x={LLM.x} y={codeCy - 22} width={LLM.w} height="44" rx="6" />
+          <text class="d-label d-mono" x={LLM.x + LLM.w / 2} y={codeCy + 5} text-anchor="middle" style="font-size: 13px">is_even(-2)</text>
+          <path class="d-arrow" d={`M${LLM.x + LLM.w + 2},${codeCy} H${OUT.x - 4}`} marker-end={`url(#${head})`} />
+          <rect class="d-box" x={OUT.x} y={codeCy - 22} width={OUT.w} height="44" rx="6" />
+          <text class="d-label" x={OUT.x + OUT.w / 2} y={codeCy + 5} text-anchor="middle" style="font-size: 13px">True</text>
+        </>
+      )}
+
+      {variant === 'workflowWhy' && (
+        <>
+          <rect class="d-zone" x="10" y={codeY - 6} width="800" height="78" rx="10" />
+          <text class="d-zone-label" x="22" y={codeY + 8}>THEN THE CODE RUNS</text>
+          <rect class="d-box-call" x={IN.x} y={codeCy - 22} width={IN.w} height="44" rx="6" />
+          <text class="d-label d-mono" x={IN.x + IN.w / 2} y={codeCy + 5} text-anchor="middle" style="font-size: 13px">text_to_number("1")</text>
+          <path class="d-arrow" d={`M${IN.x + IN.w + 2},${codeCy} H${LLM.x - 4}`} marker-end={`url(#${head})`} />
+          <text class="d-sub" x={(IN.x + IN.w + LLM.x) / 2} y={codeCy - 8} text-anchor="middle">1</text>
+          <rect class="d-box-call" x={LLM.x} y={codeCy - 22} width={LLM.w} height="44" rx="6" />
+          <text class="d-label d-mono" x={LLM.x + LLM.w / 2} y={codeCy + 5} text-anchor="middle" style="font-size: 13px">is_even(1)</text>
+          <path class="d-arrow" d={`M${LLM.x + LLM.w + 2},${codeCy} H${OUT.x - 4}`} marker-end={`url(#${head})`} />
+          <rect class="d-box" x={OUT.x} y={codeCy - 22} width={OUT.w} height="44" rx="6" />
+          <text class="d-label" x={OUT.x + OUT.w / 2} y={codeCy + 5} text-anchor="middle" style="font-size: 13px">False</text>
+        </>
+      )}
+    </svg>
+  </div>
+  <figcaption>{captions[variant]}</figcaption>
+</figure>

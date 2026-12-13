@@ -1,0 +1,45 @@
+<!-- The agentic workflow on "is XLII even?": the LLM step reads XLII as 12, and the answer is still right by luck -->
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 780 160" role="img" aria-labelledby="rawp-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="rawp-title">The agentic workflow answering "is XLII even?". The LLM step extracts the number as 12, but XLII is 42. The code converts 12 with text_to_number, checks it with is_even, and returns True. The answer is right, but only because 12 and 42 are both even.</title>
+      <defs>
+        <marker id="rawp-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+      </defs>
+
+      <!-- Question -->
+      <rect class="d-box" x="10" y="48" width="140" height="44" rx="6" />
+      <text class="d-label" x="80" y="75" text-anchor="middle">is XLII even?</text>
+      <path class="d-arrow" d="M152,70 H178" marker-end="url(#rawp-head)" />
+
+      <!-- Step 1: the LLM extracts the number, and gets it wrong -->
+      <rect class="d-box-accent" x="180" y="48" width="120" height="44" rx="10" />
+      <text class="d-label" x="240" y="67" text-anchor="middle">LLM</text>
+      <text class="d-sub" x="240" y="84" text-anchor="middle">extract the number</text>
+      <path class="d-arrow" d="M302,70 H378" marker-end="url(#rawp-head)" />
+      <text class="d-accent-text d-mono" x="340" y="62" text-anchor="middle">12</text>
+
+      <!-- What it should have been -->
+      <path class="d-arrow" d="M340,76 V112" style="stroke-dasharray: 4 3" />
+      <text class="d-accent-text" x="340" y="130" text-anchor="middle">XLII is 42, not 12</text>
+
+      <!-- Steps 2 and 3: the code does its job on the wrong number -->
+      <rect class="d-box-call" x="380" y="48" width="160" height="44" rx="6" />
+      <text class="d-label d-mono" x="460" y="67" text-anchor="middle">text_to_number</text>
+      <text class="d-sub" x="460" y="84" text-anchor="middle">Code</text>
+      <path class="d-arrow" d="M542,70 H578" marker-end="url(#rawp-head)" />
+      <text class="d-sub d-mono" x="560" y="62" text-anchor="middle">12</text>
+
+      <rect class="d-box-call" x="580" y="48" width="100" height="44" rx="6" />
+      <text class="d-label d-mono" x="630" y="67" text-anchor="middle">is_even</text>
+      <text class="d-sub" x="630" y="84" text-anchor="middle">Code</text>
+      <path class="d-arrow" d="M682,70 H708" marker-end="url(#rawp-head)" />
+
+      <text class="d-label" x="744" y="75" text-anchor="middle">True ✅</text>
+      <text class="d-sub" x="744" y="98" text-anchor="middle">by luck</text>
+    </svg>
+  </div>
+  <figcaption>Right answer, wrong path: the agentic workflow read XLII as 12. It said True, which is correct, but only because 12 and 42 are both even. Checking the final answer alone would never catch this.</figcaption>
+</figure>

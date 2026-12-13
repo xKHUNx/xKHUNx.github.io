@@ -1,0 +1,59 @@
+---
+// The same input, two kinds of output: a decision tree picks one of a fixed set of labels,
+// an LLM writes free text. Both models are black boxes; only the output matters here.
+import { TREE, BRAIN } from './icons';
+
+const L = 170;
+const R = 510;
+const S = 30 / 256;
+---
+
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 680 356" role="img" aria-labelledby="svf-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="svf-title">The same input, 42, goes to two models. Predictive AI: a decision tree can only answer one of two fixed labels, Even or Odd, and picks Even. This is structured output: predictive AI gives the same shape of output every time, like a label or a number. Generative AI: an LLM replies with free text from a real session: "42 — the answer to life, the universe, and everything!" with a smiley. This is unstructured output: generative AI creates new content, like text or images, in any shape.</title>
+      <defs>
+        <marker id="svf-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+      </defs>
+
+      <!-- Predictive AI: picks one of a fixed set of labels -->
+      <text class="d-title" x={L} y="30" text-anchor="middle">Predictive AI</text>
+      <text class="d-sub" x={L} y="50" text-anchor="middle">Decision tree</text>
+      <g transform="translate(0,20)">
+      <rect class="d-box" x={L - 70} y="50" width="140" height="40" rx="6" />
+      <text class="d-label d-mono" x={L} y="75" text-anchor="middle">42</text>
+      <path class="d-arrow" d={`M${L},92 V124`} marker-end="url(#svf-head)" />
+      <rect class="d-box-call" x={L - 90} y="128" width="180" height="52" rx="10" />
+      <g style="fill: var(--call)" transform={`translate(${L - 74},139) scale(${S})`} set:html={TREE} />
+      <text class="d-label" x={L + 16} y="159" text-anchor="middle">Decision tree</text>
+      <path class="d-arrow" d={`M${L - 24},182 L${L - 48},222`} marker-end="url(#svf-head)" />
+      <path class="d-arrow" d={`M${L + 24},182 L${L + 48},222`} stroke-dasharray="4 3" marker-end="url(#svf-head)" />
+      <rect class="d-box" x={L - 84} y="226" width="72" height="40" rx="6" />
+      <text class="d-label" x={L - 48} y="251" text-anchor="middle">Even</text>
+      <rect class="d-box" x={L + 12} y="226" width="72" height="40" rx="6" style="fill: none; stroke-dasharray: 4 3" />
+      <text class="d-sub" x={L + 48} y="251" text-anchor="middle">Odd</text>
+      <text class="d-accent-text" x={L} y="320" text-anchor="middle">Structured: same shape every time</text>
+      </g>
+
+      <!-- Generative AI: free text -->
+      <text class="d-title" x={R} y="30" text-anchor="middle">Generative AI</text>
+      <text class="d-sub" x={R} y="50" text-anchor="middle">Large language model</text>
+      <g transform="translate(0,20)">
+      <rect class="d-box" x={R - 70} y="50" width="140" height="40" rx="6" />
+      <text class="d-label d-mono" x={R} y="75" text-anchor="middle">42</text>
+      <path class="d-arrow" d={`M${R},92 V124`} marker-end="url(#svf-head)" />
+      <rect class="d-box-accent" x={R - 90} y="128" width="180" height="52" rx="10" />
+      <g style="fill: var(--accent)" transform={`translate(${R - 50},139) scale(${S})`} set:html={BRAIN} />
+      <text class="d-label" x={R + 16} y="159" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d={`M${R},182 V222`} marker-end="url(#svf-head)" />
+      <rect class="d-box" x={R - 130} y="226" width="260" height="64" rx="6" />
+      <text class="d-sub" x={R} y="252" text-anchor="middle">“42 — the answer to life, the</text>
+      <text class="d-sub" x={R} y="274" text-anchor="middle">universe, and everything! 😄”</text>
+      <text class="d-accent-text" x={R} y="320" text-anchor="middle">Unstructured: new content, any shape</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Predictive AI picks from a fixed set of labels, while generative AI writes something new.</figcaption>
+</figure>

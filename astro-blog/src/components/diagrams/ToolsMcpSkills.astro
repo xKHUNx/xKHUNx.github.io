@@ -1,0 +1,73 @@
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 820 345" role="img" aria-labelledby="tms-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="tms-title">Where isEven lives in each mode. In all three, the LLM and the agent loop are inside the harness. Tools: is_even is a tool inside the harness. MCP: is_even runs on an MCP server, outside the harness. Skills: there is no is_even; SKILL.md tells the LLM to use the text_to_number tool, then check the last digit itself.</title>
+      <defs>
+        <marker id="tms-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+      </defs>
+
+      <!-- Tools: is_even inside the harness -->
+      <text class="d-title" x="110" y="24" text-anchor="middle">Tools</text>
+      <rect class="d-zone" x="10" y="40" width="200" height="268" rx="10" />
+      <text class="d-zone-label" x="22" y="58">harness</text>
+
+      <rect class="d-box-accent" x="40" y="66" width="140" height="44" rx="10" />
+      <text class="d-label" x="110" y="93" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M110,112 V150" marker-start="url(#tms-head)" marker-end="url(#tms-head)" />
+
+      <rect class="d-box" x="40" y="152" width="140" height="44" rx="6" />
+      <text class="d-label" x="110" y="179" text-anchor="middle">Agent loop</text>
+      <path class="d-arrow" d="M110,198 V246" marker-start="url(#tms-head)" marker-end="url(#tms-head)" />
+
+      <rect class="d-box-call" x="40" y="248" width="140" height="44" rx="6" />
+      <text class="d-label d-mono" x="110" y="275" text-anchor="middle">is_even(n)</text>
+
+      <text class="d-sub" x="110" y="332" text-anchor="middle">inside the harness</text>
+
+      <!-- MCP: is_even outside the harness -->
+      <text class="d-title" x="340" y="24" text-anchor="middle">MCP</text>
+      <rect class="d-zone" x="240" y="40" width="200" height="170" rx="10" />
+      <text class="d-zone-label" x="252" y="58">harness</text>
+
+      <rect class="d-box-accent" x="270" y="66" width="140" height="44" rx="10" />
+      <text class="d-label" x="340" y="93" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M340,112 V150" marker-start="url(#tms-head)" marker-end="url(#tms-head)" />
+
+      <rect class="d-box" x="270" y="152" width="140" height="44" rx="6" />
+      <text class="d-label" x="340" y="179" text-anchor="middle">Agent loop</text>
+      <path class="d-arrow" d="M340,198 V246" marker-start="url(#tms-head)" marker-end="url(#tms-head)" />
+
+      <rect class="d-zone" x="240" y="222" width="200" height="86" rx="10" />
+      <text class="d-zone-label" x="252" y="240">MCP server</text>
+      <rect class="d-box-call" x="270" y="248" width="140" height="44" rx="6" />
+      <text class="d-label d-mono" x="340" y="275" text-anchor="middle">is_even(n)</text>
+
+      <text class="d-sub" x="340" y="332" text-anchor="middle">outside the harness</text>
+
+      <!-- Skills: no is_even, the skill says how to use the tools that are left -->
+      <text class="d-title" x="640" y="24" text-anchor="middle">Skills</text>
+      <rect class="d-zone" x="470" y="40" width="340" height="268" rx="10" />
+      <text class="d-zone-label" x="482" y="58">harness</text>
+
+      <rect class="d-box-accent" x="570" y="66" width="140" height="44" rx="10" />
+      <text class="d-label" x="640" y="93" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M640,112 V150" marker-start="url(#tms-head)" marker-end="url(#tms-head)" />
+
+      <rect class="d-box" x="570" y="152" width="140" height="44" rx="6" />
+      <text class="d-label" x="640" y="179" text-anchor="middle">Agent loop</text>
+
+      <path class="d-arrow" d="M572,246 L618,200" marker-end="url(#tms-head)" />
+      <rect class="d-box" x="490" y="248" width="140" height="44" rx="6" />
+      <text class="d-label d-mono" x="560" y="275" text-anchor="middle">SKILL.md</text>
+
+      <path class="d-arrow" d="M662,200 L708,246" marker-start="url(#tms-head)" marker-end="url(#tms-head)" />
+      <rect class="d-box-call" x="650" y="248" width="140" height="44" rx="6" />
+      <text class="d-label d-mono" x="720" y="275" text-anchor="middle" style="font-size: 13px">text_to_number</text>
+
+      <text class="d-sub" x="640" y="332" text-anchor="middle">no is_even: the skill says how to work it out</text>
+    </svg>
+  </div>
+  <figcaption>Where isEven lives: inside the harness as a tool, outside it on an MCP server, or nowhere, with a skill telling the LLM to use text_to_number, then check the last digit itself.</figcaption>
+</figure>

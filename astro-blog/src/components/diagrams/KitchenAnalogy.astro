@@ -1,0 +1,129 @@
+---
+// The food delivery analogy, then the agent it stands for, in the same layout.
+// Icons: Phosphor Icons, duotone (MIT), https://phosphoricons.com. Drawn on a 256x256 grid, scaled to 40x40.
+const S = 40 / 256;
+
+type Node = { label: string; color: string; icon: string };
+type Panel = {
+  id: string;
+  zone: string;
+  title: string;
+  center: Node;
+  left: Node;
+  right: Node;
+  client: Node;
+  outside: Node;
+  arrows: [string, string, string, string];
+  // Between the cook/agent and the app: what it sees, then what it orders and gets back
+  inner: [string, string, string];
+  // What a recipe / skill actually holds: a name, when to use it, and the steps
+  recipe: { name: string; when: string; steps: [string, string, string] };
+  mono?: boolean;
+};
+
+const ICON = {
+  chefHat: '<path d="M232,112a48,48,0,0,1-48,48H72A48,48,0,1,1,82.35,65.12h0a48,48,0,0,1,91.28,0h0A48,48,0,0,1,232,112Z" opacity="0.2"/><path d="M240,112a56.06,56.06,0,0,0-56-56c-1.77,0-3.54.1-5.29.26a56,56,0,0,0-101.42,0C75.54,56.1,73.77,56,72,56A56,56,0,0,0,48,162.59V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V162.59A56.09,56.09,0,0,0,240,112Zm-48,96H64V167.42a55.49,55.49,0,0,0,8,.58H184a55.49,55.49,0,0,0,8-.58Zm-8-56H170.25l5.51-22.06a8,8,0,0,0-15.52-3.88L153.75,152H136V128a8,8,0,0,0-16,0v24H102.25l-6.49-25.94a8,8,0,1,0-15.52,3.88L85.75,152H72a40,40,0,0,1,0-80l.58,0A55.21,55.21,0,0,0,72,80a8,8,0,0,0,16,0,40,40,0,0,1,80,0,8,8,0,0,0,16,0,55.21,55.21,0,0,0-.58-8l.58,0a40,40,0,0,1,0,80Z"/>',
+  pot: '<path d="M216,80V184a24,24,0,0,1-24,24H64a24,24,0,0,1-24-24V80Z" opacity="0.2"/><path d="M88,48V16a8,8,0,0,1,16,0V48a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,128,56Zm32,0a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,160,56Zm92.8,46.4L224,124v60a32,32,0,0,1-32,32H64a32,32,0,0,1-32-32V124L3.2,102.4a8,8,0,0,1,9.6-12.8L32,104V80a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8v24l19.2-14.4a8,8,0,0,1,9.6,12.8ZM208,88H48v96a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16Z"/>',
+  book: '<path d="M232,56V200H160a32,32,0,0,0-32,32V88a32,32,0,0,1,32-32Z" opacity="0.2"/><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z"/>',
+  moped: '<path d="M131,168H8a48,48,0,0,1,32-45.27V96h64Z" opacity="0.2"/><path d="M216,128a39.3,39.3,0,0,0-6.27.5L175.49,37.19A8,8,0,0,0,168,32H136a8,8,0,0,0,0,16h26.46l32.3,86.13a40.13,40.13,0,0,0-18,25.87H136.54l-25-66.81A8,8,0,0,0,104,88H24a8,8,0,0,0,0,16h8v13.39A56.12,56.12,0,0,0,0,168a8,8,0,0,0,8,8h8.8a40,40,0,0,0,78.4,0h81.6A40,40,0,1,0,216,128ZM56,192a24,24,0,0,1-22.62-16H78.62A24,24,0,0,1,56,192ZM16.81,160a40.07,40.07,0,0,1,25.86-29.73A8,8,0,0,0,48,122.73V104H98.46l21,56ZM216,192a24,24,0,0,1-15.43-42.36l7.94,21.17a8,8,0,0,0,15-5.62L215.55,144H216a24,24,0,0,1,0,48Z"/>',
+  store: '<path d="M224,96v16a32,32,0,0,1-64,0V96H96v16a32,32,0,0,1-64,0V96L46.34,45.8A8,8,0,0,1,54,40H202a8,8,0,0,1,7.69,5.8Z" opacity="0.2"/><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM54,48H202l11.42,40H42.61Zm98,56v8a24,24,0,0,1-48,0v-8ZM51.06,132.2A24,24,0,0,1,40,112v-8H88v8a24,24,0,0,1-35.12,21.26A7.88,7.88,0,0,0,51.06,132.2ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm16-96a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/>',
+  robot: '<path d="M200,56H56A24,24,0,0,0,32,80V192a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V80A24,24,0,0,0,200,56ZM164,184H92a20,20,0,0,1,0-40h72a20,20,0,0,1,0,40Z" opacity="0.2"/><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Zm4,28H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24Z"/>',
+  wrench: '<path d="M224,96a64,64,0,0,1-94.94,56L73,217A24,24,0,0,1,39,183L104,126.94a64,64,0,0,1,80-90.29L144,80l5.66,26.34L176,112l43.35-40A63.8,63.8,0,0,1,224,96Z" opacity="0.2"/><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/>',
+  file: '<path d="M208,88H152V32Z" opacity="0.2"/><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/>',
+  plug: '<path d="M185,127,127,185a24,24,0,0,1-33.94,0L71,162.91A24,24,0,0,1,71,129L129,71a24,24,0,0,1,33.94,0L185,93.09A24,24,0,0,1,185,127Z" opacity="0.2"/><path d="M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32.06,32.06,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94h0L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22a16,16,0,0,1,0,22.63ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z"/>',
+  server: '<path d="M216,152v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8H208A8,8,0,0,1,216,152ZM208,48H48a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V56A8,8,0,0,0,208,48Z" opacity="0.2"/><path d="M208,136H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,64H48V152H208v48Zm0-160H48A16,16,0,0,0,32,56v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40Zm0,64H48V56H208v48ZM192,80a12,12,0,1,1-12-12A12,12,0,0,1,192,80Zm0,96a12,12,0,1,1-12-12A12,12,0,0,1,192,176Z"/>',
+};
+
+const panels: Panel[] = [
+  {
+    id: 'kitchen',
+    zone: 'Kitchen',
+    title: 'A cook with their own utensils and recipes orders an ingredient from a butcher through a delivery app. The app gets the menu with its options, then orders bacon, thick cut, and brings the bacon back. The recipe for carbonara says: fry the bacon in a pan, boil the pasta in a pot, then mix with egg and cheese.',
+    center: { label: 'Cook', color: 'var(--accent)', icon: ICON.chefHat },
+    left: { label: 'Utensils', color: 'var(--call)', icon: ICON.pot },
+    right: { label: 'Recipes', color: 'var(--text-muted)', icon: ICON.book },
+    client: { label: 'Delivery app', color: 'var(--text-muted)', icon: ICON.moped },
+    outside: { label: 'Butcher', color: 'var(--call)', icon: ICON.store },
+    arrows: ['Get menu', 'Menu + options', 'Bacon, thick cut', 'Bacon'],
+    inner: ['Menu + options', 'Bacon, thick cut', 'Bacon'],
+    recipe: { name: 'Carbonara', when: 'When: making carbonara', steps: ['1. Fry the bacon in a pan', '2. Boil the pasta in a pot', '3. Mix in egg and cheese'] },
+  },
+  {
+    id: 'agent',
+    zone: 'Harness',
+    title: 'Inside the harness, an agent with its own tools and skills talks to an MCP server outside the harness through an MCP client. The client sends tools/list and gets the available tools back, then sends tools/call with the arguments and gets the result back. The parity-check skill says: if the number is in words, call text_to_number, check the last digit, and answer True for 0, 2, 4, 6 or 8.',
+    center: { label: 'Agent', color: 'var(--accent)', icon: ICON.robot },
+    left: { label: 'Tools', color: 'var(--call)', icon: ICON.wrench },
+    right: { label: 'Skills', color: 'var(--text-muted)', icon: ICON.file },
+    client: { label: 'MCP client', color: 'var(--text-muted)', icon: ICON.plug },
+    outside: { label: 'MCP server', color: 'var(--call)', icon: ICON.server },
+    arrows: ['tools/list', 'Available tools', 'tools/call + args', 'Result'],
+    inner: ['Available tools', 'Tool call + args', 'Result'],
+    recipe: { name: 'parity-check', when: 'When: even or odd?', steps: ['1. Words? text_to_number', '2. Check the last digit', '3. 0, 2, 4, 6, 8 → True'] },
+    mono: true,
+  },
+];
+
+// Node positions: icon centre x, icon top y
+const POS = { center: [130, 48], left: [80, 172], right: [184, 172], client: [370, 48], outside: [610, 48] } as const;
+---
+
+<figure class="diagram">
+  <div class="diagram-scroll">
+    {panels.map((p) => (
+      <svg viewBox="0 0 680 268" role="img" aria-labelledby={`kitchen-title-${p.id}`} xmlns="http://www.w3.org/2000/svg">
+        <title id={`kitchen-title-${p.id}`}>{p.title}</title>
+        <defs>
+          <marker id={`kitchen-head-${p.id}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+          </marker>
+        </defs>
+
+        <rect class="d-zone" x="20" y="24" width="410" height="232" rx="12" />
+        <text class="d-zone-label" x="34" y="44">{p.zone}</text>
+
+        {(['center', 'left', 'right', 'client', 'outside'] as const).map((k) => {
+          const n = p[k];
+          const [cx, top] = POS[k];
+          return (
+            <>
+              <g style={`fill: ${n.color}`} transform={`translate(${cx - 20},${top}) scale(${S})`} set:html={n.icon} />
+              <text class="d-label" x={cx} y={top + 74} text-anchor="middle">{n.label}</text>
+            </>
+          );
+        })}
+
+        <!-- Inside: own tools and skills -->
+        <path class="d-arrow" d="M114,132 L90,166" marker-end={`url(#kitchen-head-${p.id})`} />
+        <path class="d-arrow" d="M146,132 L176,166" marker-end={`url(#kitchen-head-${p.id})`} />
+
+        <!-- Inside: the app shows what is on offer, the cook/agent decides what to order -->
+        <path class="d-arrow" d="M330,56 H160" marker-end={`url(#kitchen-head-${p.id})`} />
+        <text class="d-sub" x="245" y="49" text-anchor="middle">{p.inner[0]}</text>
+        <path class="d-arrow" d="M160,96 H330" marker-start={`url(#kitchen-head-${p.id})`} marker-end={`url(#kitchen-head-${p.id})`} />
+        <text class="d-sub" x="245" y="89" text-anchor="middle">{p.inner[1]}</text>
+        <text class="d-sub" x="245" y="111" text-anchor="middle">{p.inner[2]}</text>
+
+        <!-- Inside: what the recipe / skill says -->
+        <!-- A callout: the card points at a recipe / skills icon -->
+        <path class="d-box" d="M252,136 H416 Q422,136 422,142 V242 Q422,248 416,248 H252 Q246,248 246,242 V204 L214,192 L246,180 V142 Q246,136 252,136 Z" />
+        <text class={p.mono ? 'd-label d-mono' : 'd-label'} x="258" y="157">{p.recipe.name}</text>
+        <text class="d-sub" x="258" y="175">{p.recipe.when}</text>
+        <line x1="258" y1="184" x2="410" y2="184" style="stroke: var(--border)" />
+        {p.recipe.steps.map((t, i) => <text class="d-sub" x="258" y={203 + i * 18}>{t}</text>)}
+
+        <!-- Outside: tools/list -->
+        <path class="d-arrow" d="M410,56 H586" marker-start={`url(#kitchen-head-${p.id})`} marker-end={`url(#kitchen-head-${p.id})`} />
+        <text class={p.mono ? 'd-sub d-mono' : 'd-sub'} x="498" y="49" text-anchor="middle">{p.arrows[0]}</text>
+        <text class="d-sub" x="498" y="71" text-anchor="middle">{p.arrows[1]}</text>
+
+        <!-- Outside: tools/call -->
+        <path class="d-arrow" d="M410,96 H586" marker-start={`url(#kitchen-head-${p.id})`} marker-end={`url(#kitchen-head-${p.id})`} />
+        <text class={p.mono ? 'd-sub d-mono' : 'd-sub'} x="498" y="89" text-anchor="middle">{p.arrows[2]}</text>
+        <text class="d-sub" x="498" y="111" text-anchor="middle">{p.arrows[3]}</text>
+      </svg>
+    ))}
+  </div>
+  <figcaption>Tools are what the agent can use, like the cook's utensils. MCP brings in what it can't make itself, like ordering from a butcher. A skill is a recipe: when to use it, and the steps to follow.</figcaption>
+</figure>
+

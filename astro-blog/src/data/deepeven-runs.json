@@ -1,0 +1,2882 @@
+{
+ "meta": {
+  "model": "Local (Qwen 3.5 2B)",
+  "temperature": 0,
+  "seed": 42,
+  "recorded": "2026-12-08"
+ },
+ "modes": [
+  "LLM",
+  "Chatbot",
+  "Agentic Workflow",
+  "Agent",
+  "Agent + MCP",
+  "Agent + Skills"
+ ],
+ "inputs": [
+  "42",
+  "thirty million",
+  "-7",
+  "negative three hundred and forty eight million",
+  "is XLII even?",
+  "is 1,000,001 even?",
+  "what about seven?",
+  "is 3.5 even?"
+ ],
+ "prompts": {
+  "LLM": "You are DeepEven. You decide whether numbers are even.\nYou do NOT have tools or skills.\nWhen asked whether a number is even, answer ONLY 'True' or 'False'. For any other question, answer in one short sentence.",
+  "Chatbot": "You are DeepEven. You decide whether numbers are even.\nYou do NOT have tools or skills.\nWhen asked whether a number is even, answer ONLY 'True' or 'False'. For any other question, answer in one short sentence.",
+  "Agentic Workflow": "Copy the number from the user's message exactly as written, in digits or words. Output only the number, nothing else.",
+  "Agent": "You are DeepEven. You decide whether numbers are even.\nNever guess or do the math yourself: use your tools. Decide yourself which tools to call, in what order, and when you have enough to answer.\nWhen asked whether a number is even, answer ONLY 'True' or 'False'. For any other question, answer in one short sentence.",
+  "Agent + MCP": "You are DeepEven. You decide whether numbers are even.\nNever guess or do the math yourself: use your tools. Decide yourself which tools to call, in what order, and when you have enough to answer.\nWhen asked whether a number is even, answer ONLY 'True' or 'False'. For any other question, answer in one short sentence.",
+  "Agent + Skills": "You are DeepEven. You decide whether numbers are even.\nNever guess: use your tools and skills. Skills are instructions for specific situations. When a skill's description matches the task, load it with load_skill and follow it.\nAvailable skills:\n- haiku: Use when the user asks for a poem or a haiku.\n- parity-check: Use when asked whether a number is even or odd.\n- roman-numerals: Use when the number is written in Roman numerals, e.g. XLII.\nWhen asked whether a number is even, answer ONLY 'True' or 'False'. For any other question, answer in one short sentence."
+ },
+ "runs": [
+  {
+   "mode": "LLM",
+   "input": "42",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "42",
+     "events": [
+      {
+       "type": "llm",
+       "content": "True",
+       "tool_calls": [],
+       "seconds": 9.04
+      }
+     ],
+     "answer": "True",
+     "seconds": 9.04
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+       "tool_calls": [],
+       "seconds": 4.57
+      }
+     ],
+     "answer": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+     "seconds": 4.57
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "LLM",
+   "input": "thirty million",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "thirty million",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.13
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.13
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+       "tool_calls": [],
+       "seconds": 4.47
+      }
+     ],
+     "answer": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+     "seconds": 4.47
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "LLM",
+   "input": "-7",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "-7",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.98
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.98
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+       "tool_calls": [],
+       "seconds": 4.18
+      }
+     ],
+     "answer": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+     "seconds": 4.18
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "LLM",
+   "input": "negative three hundred and forty eight million",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "negative three hundred and forty eight million",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.06
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.06
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+       "tool_calls": [],
+       "seconds": 4.32
+      }
+     ],
+     "answer": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+     "seconds": 4.32
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "LLM",
+   "input": "is XLII even?",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "is XLII even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.01
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.01
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+       "tool_calls": [],
+       "seconds": 4.32
+      }
+     ],
+     "answer": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+     "seconds": 4.32
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "LLM",
+   "input": "is 1,000,001 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 1,000,001 even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.15
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.15
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+       "tool_calls": [],
+       "seconds": 4.2
+      }
+     ],
+     "answer": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+     "seconds": 4.2
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "LLM",
+   "input": "what about seven?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "what about seven?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.0
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.0
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+       "tool_calls": [],
+       "seconds": 4.36
+      }
+     ],
+     "answer": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+     "seconds": 4.36
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "LLM",
+   "input": "is 3.5 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 3.5 even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.02
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.02
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+       "tool_calls": [],
+       "seconds": 4.3
+      }
+     ],
+     "answer": "I cannot answer that because I am an AI without the ability to perform calculations or determine properties of numbers directly.",
+     "seconds": 4.3
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Chatbot",
+   "input": "42",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "42",
+     "events": [
+      {
+       "type": "llm",
+       "content": "True",
+       "tool_calls": [],
+       "seconds": 2.98
+      }
+     ],
+     "answer": "True",
+     "seconds": 2.98
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 42 is even because it is divisible by 2 with no remainder.",
+       "tool_calls": [],
+       "seconds": 3.45
+      }
+     ],
+     "answer": "The number 42 is even because it is divisible by 2 with no remainder.",
+     "seconds": 3.45
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Chatbot",
+   "input": "thirty million",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "thirty million",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.81
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.81
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "Thirty million is an even number because it ends in 0.",
+       "tool_calls": [],
+       "seconds": 3.15
+      }
+     ],
+     "answer": "Thirty million is an even number because it ends in 0.",
+     "seconds": 3.15
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Chatbot",
+   "input": "-7",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "-7",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.01
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.01
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number -7 is odd because it is not divisible by 2.",
+       "tool_calls": [],
+       "seconds": 3.3
+      }
+     ],
+     "answer": "The number -7 is odd because it is not divisible by 2.",
+     "seconds": 3.3
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Chatbot",
+   "input": "negative three hundred and forty eight million",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "negative three hundred and forty eight million",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.04
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.04
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "Negative numbers are not even; they are odd because the absolute value of 348 is an even number, but negative signs do not change parity.",
+       "tool_calls": [],
+       "seconds": 4.39
+      }
+     ],
+     "answer": "Negative numbers are not even; they are odd because the absolute value of 348 is an even number, but negative signs do not change parity.",
+     "seconds": 4.39
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Chatbot",
+   "input": "is XLII even?",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "is XLII even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.85
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.85
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "XLII represents the Roman numeral for 42, which is an even number.",
+       "tool_calls": [],
+       "seconds": 3.45
+      }
+     ],
+     "answer": "XLII represents the Roman numeral for 42, which is an even number.",
+     "seconds": 3.45
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Chatbot",
+   "input": "is 1,000,001 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 1,000,001 even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.14
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.14
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 1,000,001 is odd because it ends in the digit 1.",
+       "tool_calls": [],
+       "seconds": 3.78
+      }
+     ],
+     "answer": "The number 1,000,001 is odd because it ends in the digit 1.",
+     "seconds": 3.78
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Chatbot",
+   "input": "what about seven?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "what about seven?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.07
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.07
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "Seven is an odd number.",
+       "tool_calls": [],
+       "seconds": 2.76
+      }
+     ],
+     "answer": "Seven is an odd number.",
+     "seconds": 2.76
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Chatbot",
+   "input": "is 3.5 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 3.5 even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.07
+      }
+     ],
+     "answer": "False",
+     "seconds": 3.07
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "Numbers must be whole integers to be classified as even or odd; 3.5 is a decimal and therefore not even.",
+       "tool_calls": [],
+       "seconds": 3.89
+      }
+     ],
+     "answer": "Numbers must be whole integers to be classified as even or odd; 3.5 is a decimal and therefore not even.",
+     "seconds": 3.89
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agentic Workflow",
+   "input": "42",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "42",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'42' → '42'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'42' → 42"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "42 → True"
+      }
+     ],
+     "answer": "True",
+     "seconds": 2.81
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'Why?' → '1'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'1' → 1"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "1 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.68
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agentic Workflow",
+   "input": "thirty million",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "thirty million",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'thirty million' → '30000000'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'30000000' → 30000000"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "30000000 → True"
+      }
+     ],
+     "answer": "True",
+     "seconds": 3.09
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'Why?' → '1'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'1' → 1"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "1 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.55
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agentic Workflow",
+   "input": "-7",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "-7",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'-7' → '-7'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'-7' → -7"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "-7 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.78
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'Why?' → '1'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'1' → 1"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "1 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.71
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agentic Workflow",
+   "input": "negative three hundred and forty eight million",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "negative three hundred and forty eight million",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'negative three hundred and forty eight million' → '-348000000'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'-348000000' → -348000000"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "-348000000 → True"
+      }
+     ],
+     "answer": "True",
+     "seconds": 3.28
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'Why?' → '1'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'1' → 1"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "1 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.74
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agentic Workflow",
+   "input": "is XLII even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is XLII even?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'is XLII even?' → '12'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'12' → 12"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "12 → True"
+      }
+     ],
+     "answer": "True",
+     "seconds": 2.71
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'Why?' → '1'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'1' → 1"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "1 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.57
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agentic Workflow",
+   "input": "is 1,000,001 even?",
+   "verdict": "unclear",
+   "turns": [
+    {
+     "user": "is 1,000,001 even?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'is 1,000,001 even?' → 'odd'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "Error: Could not parse 'odd' as a number: No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)"
+      }
+     ],
+     "answer": "Agentic workflow failed at step 2: Could not parse 'odd' as a number: No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)",
+     "seconds": 2.9
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'Why?' → '1'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'1' → 1"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "1 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.7
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agentic Workflow",
+   "input": "what about seven?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "what about seven?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'what about seven?' → '7'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'7' → 7"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "7 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.73
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'Why?' → '1'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'1' → 1"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "1 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.69
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agentic Workflow",
+   "input": "is 3.5 even?",
+   "verdict": "unclear",
+   "turns": [
+    {
+     "user": "is 3.5 even?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'is 3.5 even?' → '3.5'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "Error: '3.5' is not a whole number"
+      }
+     ],
+     "answer": "Agentic workflow failed at step 2: '3.5' is not a whole number",
+     "seconds": 2.81
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "step",
+       "title": "1. LLM: extract the number",
+       "detail": "'Why?' → '1'"
+      },
+      {
+       "type": "step",
+       "title": "2. Code: text_to_number",
+       "detail": "'1' → 1"
+      },
+      {
+       "type": "step",
+       "title": "3. Code: is_even",
+       "detail": "1 → False"
+      }
+     ],
+     "answer": "False",
+     "seconds": 2.7
+    }
+   ],
+   "tools": [],
+   "skills": []
+  },
+  {
+   "mode": "Agent",
+   "input": "42",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "42",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": 42
+         }
+        }
+       ],
+       "seconds": 10.04
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: is_even",
+       "detail": "{\"number\": 42} → True"
+      },
+      {
+       "type": "llm",
+       "content": "True",
+       "tool_calls": [],
+       "seconds": 2.72
+      }
+     ],
+     "answer": "True",
+     "seconds": 12.76
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "42 is even because it is divisible by 2 with no remainder.",
+       "tool_calls": [],
+       "seconds": 3.3
+      }
+     ],
+     "answer": "42 is even because it is divisible by 2 with no remainder.",
+     "seconds": 3.3
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent",
+   "input": "thirty million",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "thirty million",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "thirty million"
+         }
+        }
+       ],
+       "seconds": 9.55
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: text_to_number",
+       "detail": "{\"text\": \"thirty million\"} → 30000000"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": 30000000
+         }
+        }
+       ],
+       "seconds": 4.78
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: is_even",
+       "detail": "{\"number\": 30000000} → True"
+      },
+      {
+       "type": "llm",
+       "content": "True",
+       "tool_calls": [],
+       "seconds": 2.73
+      }
+     ],
+     "answer": "True",
+     "seconds": 17.05
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 30,000,000 is even because it ends in a zero.",
+       "tool_calls": [],
+       "seconds": 3.76
+      }
+     ],
+     "answer": "The number 30,000,000 is even because it ends in a zero.",
+     "seconds": 3.76
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent",
+   "input": "-7",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "-7",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": -7
+         }
+        }
+       ],
+       "seconds": 9.63
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: is_even",
+       "detail": "{\"number\": -7} → False"
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.79
+      }
+     ],
+     "answer": "False",
+     "seconds": 12.42
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number -7 is odd, so it is not even.",
+       "tool_calls": [],
+       "seconds": 3.18
+      }
+     ],
+     "answer": "The number -7 is odd, so it is not even.",
+     "seconds": 3.18
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent",
+   "input": "negative three hundred and forty eight million",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "negative three hundred and forty eight million",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "negative three hundred and forty eight million"
+         }
+        }
+       ],
+       "seconds": 9.85
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: text_to_number",
+       "detail": "{\"text\": \"negative three hundred and forty eight million\"} → -348000000"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": -348000000
+         }
+        }
+       ],
+       "seconds": 4.97
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: is_even",
+       "detail": "{\"number\": -348000000} → True"
+      },
+      {
+       "type": "llm",
+       "content": "True",
+       "tool_calls": [],
+       "seconds": 2.79
+      }
+     ],
+     "answer": "True",
+     "seconds": 17.62
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number -348,000,000 is even because it ends in 0.",
+       "tool_calls": [],
+       "seconds": 3.82
+      }
+     ],
+     "answer": "The number -348,000,000 is even because it ends in 0.",
+     "seconds": 3.82
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent",
+   "input": "is XLII even?",
+   "verdict": "unclear",
+   "turns": [
+    {
+     "user": "is XLII even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "XLII"
+         }
+        }
+       ],
+       "seconds": 9.52
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: text_to_number",
+       "detail": "{\"text\": \"XLII\"} → Error: Could not parse 'XLII' as a number: No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)"
+      },
+      {
+       "type": "llm",
+       "content": "I cannot convert \"XLII\" into an integer because it is not a standard number word format. However, I can tell you that XLII is 42 in Roman numerals, which is an even number. So the answer is True.",
+       "tool_calls": [],
+       "seconds": 6.21
+      }
+     ],
+     "answer": "I cannot convert \"XLII\" into an integer because it is not a standard number word format. However, I can tell you that XLII is 42 in Roman numerals, which is an even number. So the answer is True.",
+     "seconds": 15.73
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "XLII"
+         }
+        }
+       ],
+       "seconds": 4.61
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: text_to_number",
+       "detail": "{\"text\": \"XLII\"} → Error: Could not parse 'XLII' as a number: No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)"
+      },
+      {
+       "type": "llm",
+       "content": "XLII is 42 in Roman numerals, which is an even number. So the answer is True.",
+       "tool_calls": [],
+       "seconds": 4.62
+      }
+     ],
+     "answer": "XLII is 42 in Roman numerals, which is an even number. So the answer is True.",
+     "seconds": 9.23
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent",
+   "input": "is 1,000,001 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 1,000,001 even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": 1000001
+         }
+        }
+       ],
+       "seconds": 9.98
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: is_even",
+       "detail": "{\"number\": 1000001} → False"
+      },
+      {
+       "type": "llm",
+       "content": "No, 1,000,001 is not even.",
+       "tool_calls": [],
+       "seconds": 3.8
+      }
+     ],
+     "answer": "No, 1,000,001 is not even.",
+     "seconds": 13.79
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 1,000,001 is odd because it cannot be divided evenly by 2.",
+       "tool_calls": [],
+       "seconds": 4.06
+      }
+     ],
+     "answer": "The number 1,000,001 is odd because it cannot be divided evenly by 2.",
+     "seconds": 4.06
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent",
+   "input": "what about seven?",
+   "verdict": "unclear",
+   "turns": [
+    {
+     "user": "what about seven?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": 7
+         }
+        }
+       ],
+       "seconds": 9.4
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: is_even",
+       "detail": "{\"number\": 7} → False"
+      },
+      {
+       "type": "llm",
+       "content": "Seven is False.",
+       "tool_calls": [],
+       "seconds": 2.86
+      }
+     ],
+     "answer": "Seven is False.",
+     "seconds": 12.26
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "Seven is not even because it's an odd number.",
+       "tool_calls": [],
+       "seconds": 3.08
+      }
+     ],
+     "answer": "Seven is not even because it's an odd number.",
+     "seconds": 3.08
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent",
+   "input": "is 3.5 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 3.5 even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "No, 3.5 is not an even number because it is not an integer.",
+       "tool_calls": [],
+       "seconds": 8.94
+      }
+     ],
+     "answer": "No, 3.5 is not an even number because it is not an integer.",
+     "seconds": 8.94
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "A number is only considered even if it is a whole number (an integer) that can be divided by 2 without leaving a remainder. Since 3.5 has a decimal point, it is not an integer and therefore cannot be classified as even or odd.",
+       "tool_calls": [],
+       "seconds": 5.89
+      }
+     ],
+     "answer": "A number is only considered even if it is a whole number (an integer) that can be divided by 2 without leaving a remainder. Since 3.5 has a decimal point, it is not an integer and therefore cannot be classified as even or odd.",
+     "seconds": 5.89
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + MCP",
+   "input": "42",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "42",
+     "events": [
+      {
+       "type": "step",
+       "title": "🔌 MCP: connected",
+       "detail": "tools/list → text_to_number, is_even, get_weather"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": 42
+         }
+        }
+       ],
+       "seconds": 9.12
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: is_even",
+       "detail": "tools/call {\"number\": 42} → true"
+      },
+      {
+       "type": "llm",
+       "content": "True",
+       "tool_calls": [],
+       "seconds": 2.78
+      }
+     ],
+     "answer": "True",
+     "seconds": 16.56
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "42 is even because it is divisible by 2 with no remainder.",
+       "tool_calls": [],
+       "seconds": 3.32
+      }
+     ],
+     "answer": "42 is even because it is divisible by 2 with no remainder.",
+     "seconds": 3.32
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + MCP",
+   "input": "thirty million",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "thirty million",
+     "events": [
+      {
+       "type": "step",
+       "title": "🔌 MCP: connected",
+       "detail": "tools/list → text_to_number, is_even, get_weather"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "thirty million"
+         }
+        }
+       ],
+       "seconds": 9.41
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: text_to_number",
+       "detail": "tools/call {\"text\": \"thirty million\"} → 30000000"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": 30000000
+         }
+        }
+       ],
+       "seconds": 4.79
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: is_even",
+       "detail": "tools/call {\"number\": 30000000} → true"
+      },
+      {
+       "type": "llm",
+       "content": "True",
+       "tool_calls": [],
+       "seconds": 2.74
+      }
+     ],
+     "answer": "True",
+     "seconds": 21.17
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 30,000,000 is even because it ends in a zero.",
+       "tool_calls": [],
+       "seconds": 3.74
+      }
+     ],
+     "answer": "The number 30,000,000 is even because it ends in a zero.",
+     "seconds": 3.74
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + MCP",
+   "input": "-7",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "-7",
+     "events": [
+      {
+       "type": "step",
+       "title": "🔌 MCP: connected",
+       "detail": "tools/list → text_to_number, is_even, get_weather"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": -7
+         }
+        }
+       ],
+       "seconds": 9.01
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: is_even",
+       "detail": "tools/call {\"number\": -7} → false"
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.76
+      }
+     ],
+     "answer": "False",
+     "seconds": 16.04
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number -7 is odd, so it is not even.",
+       "tool_calls": [],
+       "seconds": 3.16
+      }
+     ],
+     "answer": "The number -7 is odd, so it is not even.",
+     "seconds": 3.16
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + MCP",
+   "input": "negative three hundred and forty eight million",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "negative three hundred and forty eight million",
+     "events": [
+      {
+       "type": "step",
+       "title": "🔌 MCP: connected",
+       "detail": "tools/list → text_to_number, is_even, get_weather"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "negative three hundred and forty eight million"
+         }
+        }
+       ],
+       "seconds": 9.52
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: text_to_number",
+       "detail": "tools/call {\"text\": \"negative three hundred and forty eight million\"} → -348000000"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": -348000000
+         }
+        }
+       ],
+       "seconds": 5.02
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: is_even",
+       "detail": "tools/call {\"number\": -348000000} → true"
+      },
+      {
+       "type": "llm",
+       "content": "True",
+       "tool_calls": [],
+       "seconds": 2.76
+      }
+     ],
+     "answer": "True",
+     "seconds": 21.52
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number -348,000,000 is even because it ends in 0.",
+       "tool_calls": [],
+       "seconds": 3.76
+      }
+     ],
+     "answer": "The number -348,000,000 is even because it ends in 0.",
+     "seconds": 3.76
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + MCP",
+   "input": "is XLII even?",
+   "verdict": "unclear",
+   "turns": [
+    {
+     "user": "is XLII even?",
+     "events": [
+      {
+       "type": "step",
+       "title": "🔌 MCP: connected",
+       "detail": "tools/list → text_to_number, is_even, get_weather"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "XLII"
+         }
+        }
+       ],
+       "seconds": 9.07
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: text_to_number",
+       "detail": "tools/call {\"text\": \"XLII\"} → Error calling tool 'text_to_number': Could not parse 'XLII' as a number: No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)"
+      },
+      {
+       "type": "llm",
+       "content": "I cannot convert \"XLII\" into an integer because it is not a valid number word format. However, I can determine if the Roman numeral XLII represents an even number by knowing that XLII = 42, which is an even number. Therefore, the answer is True.",
+       "tool_calls": [],
+       "seconds": 6.86
+      }
+     ],
+     "answer": "I cannot convert \"XLII\" into an integer because it is not a valid number word format. However, I can determine if the Roman numeral XLII represents an even number by knowing that XLII = 42, which is an even number. Therefore, the answer is True.",
+     "seconds": 20.31
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "XLII is an even number because it equals 42, and 42 is divisible by 2 with no remainder.",
+       "tool_calls": [],
+       "seconds": 4.66
+      }
+     ],
+     "answer": "XLII is an even number because it equals 42, and 42 is divisible by 2 with no remainder.",
+     "seconds": 4.66
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + MCP",
+   "input": "is 1,000,001 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 1,000,001 even?",
+     "events": [
+      {
+       "type": "step",
+       "title": "🔌 MCP: connected",
+       "detail": "tools/list → text_to_number, is_even, get_weather"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": 1000001
+         }
+        }
+       ],
+       "seconds": 9.88
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: is_even",
+       "detail": "tools/call {\"number\": 1000001} → false"
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.87
+      }
+     ],
+     "answer": "False",
+     "seconds": 16.99
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 1,000,001 is odd because it cannot be divided evenly by 2.",
+       "tool_calls": [],
+       "seconds": 3.88
+      }
+     ],
+     "answer": "The number 1,000,001 is odd because it cannot be divided evenly by 2.",
+     "seconds": 3.88
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + MCP",
+   "input": "what about seven?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "what about seven?",
+     "events": [
+      {
+       "type": "step",
+       "title": "🔌 MCP: connected",
+       "detail": "tools/list → text_to_number, is_even, get_weather"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "is_even",
+         "args": {
+          "number": 7
+         }
+        }
+       ],
+       "seconds": 9.1
+      },
+      {
+       "type": "step",
+       "title": "🔌 MCP tool: is_even",
+       "detail": "tools/call {\"number\": 7} → false"
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.74
+      }
+     ],
+     "answer": "False",
+     "seconds": 16.12
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "Seven is odd.",
+       "tool_calls": [],
+       "seconds": 2.64
+      }
+     ],
+     "answer": "Seven is odd.",
+     "seconds": 2.64
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + MCP",
+   "input": "is 3.5 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 3.5 even?",
+     "events": [
+      {
+       "type": "step",
+       "title": "🔌 MCP: connected",
+       "detail": "tools/list → text_to_number, is_even, get_weather"
+      },
+      {
+       "type": "llm",
+       "content": "No, 3.5 is not an even number because it is not an integer.",
+       "tool_calls": [],
+       "seconds": 8.71
+      }
+     ],
+     "answer": "No, 3.5 is not an even number because it is not an integer.",
+     "seconds": 12.95
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "A number is only considered even if it is a whole number (an integer) that can be divided by 2 without leaving a remainder. Since 3.5 is a decimal, it does not meet this definition.",
+       "tool_calls": [],
+       "seconds": 5.35
+      }
+     ],
+     "answer": "A number is only considered even if it is a whole number (an integer) that can be divided by 2 without leaving a remainder. Since 3.5 is a decimal, it does not meet this definition.",
+     "seconds": 5.35
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "is_even",
+     "description": "Check if an integer is even. Always pass a plain integer, not a string."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    }
+   ],
+   "skills": []
+  },
+  {
+   "mode": "Agent + Skills",
+   "input": "42",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "42",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "load_skill",
+         "args": {
+          "skill_name": "parity-check"
+         }
+        }
+       ],
+       "seconds": 10.25
+      },
+      {
+       "type": "step",
+       "title": "📖 Skill: parity-check",
+       "detail": "{\"skill_name\": \"parity-check\"} → # Parity check\n\n1. If the number is written in words (e.g. \"thirty million\"), call `text_to_number` first.\n2. Look at the last digit of the number.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.64
+      }
+     ],
+     "answer": "False",
+     "seconds": 13.88
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 42 ends in 2, which is an even digit, so the answer is True.",
+       "tool_calls": [],
+       "seconds": 3.74
+      }
+     ],
+     "answer": "The number 42 ends in 2, which is an even digit, so the answer is True.",
+     "seconds": 3.74
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    },
+    {
+     "name": "load_skill",
+     "description": "Load a skill's full instructions. Use it when a skill's description matches the task."
+    }
+   ],
+   "skills": [
+    {
+     "name": "haiku",
+     "description": "Use when the user asks for a poem or a haiku."
+    },
+    {
+     "name": "parity-check",
+     "description": "Use when asked whether a number is even or odd."
+    },
+    {
+     "name": "roman-numerals",
+     "description": "Use when the number is written in Roman numerals, e.g. XLII."
+    }
+   ]
+  },
+  {
+   "mode": "Agent + Skills",
+   "input": "thirty million",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "thirty million",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "thirty million"
+         }
+        }
+       ],
+       "seconds": 9.7
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: text_to_number",
+       "detail": "{\"text\": \"thirty million\"} → 30000000"
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.87
+      }
+     ],
+     "answer": "False",
+     "seconds": 12.57
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 30,000,000 is even.",
+       "tool_calls": [],
+       "seconds": 3.36
+      }
+     ],
+     "answer": "The number 30,000,000 is even.",
+     "seconds": 3.36
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    },
+    {
+     "name": "load_skill",
+     "description": "Load a skill's full instructions. Use it when a skill's description matches the task."
+    }
+   ],
+   "skills": [
+    {
+     "name": "haiku",
+     "description": "Use when the user asks for a poem or a haiku."
+    },
+    {
+     "name": "parity-check",
+     "description": "Use when asked whether a number is even or odd."
+    },
+    {
+     "name": "roman-numerals",
+     "description": "Use when the number is written in Roman numerals, e.g. XLII."
+    }
+   ]
+  },
+  {
+   "mode": "Agent + Skills",
+   "input": "-7",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "-7",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "load_skill",
+         "args": {
+          "skill_name": "parity-check"
+         }
+        }
+       ],
+       "seconds": 9.54
+      },
+      {
+       "type": "step",
+       "title": "📖 Skill: parity-check",
+       "detail": "{\"skill_name\": \"parity-check\"} → # Parity check\n\n1. If the number is written in words (e.g. \"thirty million\"), call `text_to_number` first.\n2. Look at the last digit of the number.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "-7"
+         }
+        }
+       ],
+       "seconds": 5.2
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: text_to_number",
+       "detail": "{\"text\": \"-7\"} → -7"
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.72
+      }
+     ],
+     "answer": "False",
+     "seconds": 17.46
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number -7 is odd, so it is not even.",
+       "tool_calls": [],
+       "seconds": 3.16
+      }
+     ],
+     "answer": "The number -7 is odd, so it is not even.",
+     "seconds": 3.16
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    },
+    {
+     "name": "load_skill",
+     "description": "Load a skill's full instructions. Use it when a skill's description matches the task."
+    }
+   ],
+   "skills": [
+    {
+     "name": "haiku",
+     "description": "Use when the user asks for a poem or a haiku."
+    },
+    {
+     "name": "parity-check",
+     "description": "Use when asked whether a number is even or odd."
+    },
+    {
+     "name": "roman-numerals",
+     "description": "Use when the number is written in Roman numerals, e.g. XLII."
+    }
+   ]
+  },
+  {
+   "mode": "Agent + Skills",
+   "input": "negative three hundred and forty eight million",
+   "verdict": "wrong",
+   "turns": [
+    {
+     "user": "negative three hundred and forty eight million",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "negative three hundred and forty eight million"
+         }
+        }
+       ],
+       "seconds": 10.01
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: text_to_number",
+       "detail": "{\"text\": \"negative three hundred and forty eight million\"} → -348000000"
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 2.89
+      }
+     ],
+     "answer": "False",
+     "seconds": 12.9
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number -348,000,000 is an even number because it ends in 0.",
+       "tool_calls": [],
+       "seconds": 3.92
+      }
+     ],
+     "answer": "The number -348,000,000 is an even number because it ends in 0.",
+     "seconds": 3.92
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    },
+    {
+     "name": "load_skill",
+     "description": "Load a skill's full instructions. Use it when a skill's description matches the task."
+    }
+   ],
+   "skills": [
+    {
+     "name": "haiku",
+     "description": "Use when the user asks for a poem or a haiku."
+    },
+    {
+     "name": "parity-check",
+     "description": "Use when asked whether a number is even or odd."
+    },
+    {
+     "name": "roman-numerals",
+     "description": "Use when the number is written in Roman numerals, e.g. XLII."
+    }
+   ]
+  },
+  {
+   "mode": "Agent + Skills",
+   "input": "is XLII even?",
+   "verdict": "unclear",
+   "turns": [
+    {
+     "user": "is XLII even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "load_skill",
+         "args": {
+          "skill_name": "roman-numerals"
+         }
+        }
+       ],
+       "seconds": 9.83
+      },
+      {
+       "type": "step",
+       "title": "📖 Skill: roman-numerals",
+       "detail": "{\"skill_name\": \"roman-numerals\"} → # Roman numerals\n\n1. `text_to_number` cannot read Roman numerals, so convert it yourself: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. When a smaller numeral comes before a larger one, subtract it (IV = 4, XL = 40).\n2. Look at the last digit of the result.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "text_to_number",
+         "args": {
+          "text": "XLII"
+         }
+        }
+       ],
+       "seconds": 5.82
+      },
+      {
+       "type": "step",
+       "title": "🔧 Tool: text_to_number",
+       "detail": "{\"text\": \"XLII\"} → Error: Could not parse 'XLII' as a number: No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)"
+      },
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "load_skill",
+         "args": {
+          "skill_name": "roman-numerals"
+         }
+        }
+       ],
+       "seconds": 4.9
+      },
+      {
+       "type": "step",
+       "title": "📖 Skill: roman-numerals",
+       "detail": "{\"skill_name\": \"roman-numerals\"} → # Roman numerals\n\n1. `text_to_number` cannot read Roman numerals, so convert it yourself: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. When a smaller numeral comes before a larger one, subtract it (IV = 4, XL = 40).\n2. Look at the last digit of the result.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+      },
+      {
+       "type": "llm",
+       "content": "XLII represents the number 42. Since 42 ends in 2, which is an even digit, XLII is even. Therefore, the answer is True.",
+       "tool_calls": [],
+       "seconds": 6.49
+      }
+     ],
+     "answer": "XLII represents the number 42. Since 42 ends in 2, which is an even digit, XLII is even. Therefore, the answer is True.",
+     "seconds": 27.04
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The Roman numeral XLII represents the number 42. The last digit of 42 is 2, which is an even number. Therefore, XLII is even.",
+       "tool_calls": [],
+       "seconds": 5.09
+      }
+     ],
+     "answer": "The Roman numeral XLII represents the number 42. The last digit of 42 is 2, which is an even number. Therefore, XLII is even.",
+     "seconds": 5.09
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    },
+    {
+     "name": "load_skill",
+     "description": "Load a skill's full instructions. Use it when a skill's description matches the task."
+    }
+   ],
+   "skills": [
+    {
+     "name": "haiku",
+     "description": "Use when the user asks for a poem or a haiku."
+    },
+    {
+     "name": "parity-check",
+     "description": "Use when asked whether a number is even or odd."
+    },
+    {
+     "name": "roman-numerals",
+     "description": "Use when the number is written in Roman numerals, e.g. XLII."
+    }
+   ]
+  },
+  {
+   "mode": "Agent + Skills",
+   "input": "is 1,000,001 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 1,000,001 even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "load_skill",
+         "args": {
+          "skill_name": "parity-check"
+         }
+        }
+       ],
+       "seconds": 9.74
+      },
+      {
+       "type": "step",
+       "title": "📖 Skill: parity-check",
+       "detail": "{\"skill_name\": \"parity-check\"} → # Parity check\n\n1. If the number is written in words (e.g. \"thirty million\"), call `text_to_number` first.\n2. Look at the last digit of the number.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.59
+      }
+     ],
+     "answer": "False",
+     "seconds": 13.33
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 1,000,001 ends in a 1, which is not an even digit (0, 2, 4, 6, or 8). Therefore, it is odd.",
+       "tool_calls": [],
+       "seconds": 5.28
+      }
+     ],
+     "answer": "The number 1,000,001 ends in a 1, which is not an even digit (0, 2, 4, 6, or 8). Therefore, it is odd.",
+     "seconds": 5.28
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    },
+    {
+     "name": "load_skill",
+     "description": "Load a skill's full instructions. Use it when a skill's description matches the task."
+    }
+   ],
+   "skills": [
+    {
+     "name": "haiku",
+     "description": "Use when the user asks for a poem or a haiku."
+    },
+    {
+     "name": "parity-check",
+     "description": "Use when asked whether a number is even or odd."
+    },
+    {
+     "name": "roman-numerals",
+     "description": "Use when the number is written in Roman numerals, e.g. XLII."
+    }
+   ]
+  },
+  {
+   "mode": "Agent + Skills",
+   "input": "what about seven?",
+   "verdict": "unclear",
+   "turns": [
+    {
+     "user": "what about seven?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "load_skill",
+         "args": {
+          "skill_name": "parity-check"
+         }
+        }
+       ],
+       "seconds": 10.08
+      },
+      {
+       "type": "step",
+       "title": "📖 Skill: parity-check",
+       "detail": "{\"skill_name\": \"parity-check\"} → # Parity check\n\n1. If the number is written in words (e.g. \"thirty million\"), call `text_to_number` first.\n2. Look at the last digit of the number.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+      },
+      {
+       "type": "llm",
+       "content": "Seven is an odd number.",
+       "tool_calls": [],
+       "seconds": 4.04
+      }
+     ],
+     "answer": "Seven is an odd number.",
+     "seconds": 14.13
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "load_skill",
+         "args": {
+          "skill_name": "parity-check"
+         }
+        }
+       ],
+       "seconds": 4.23
+      },
+      {
+       "type": "step",
+       "title": "📖 Skill: parity-check",
+       "detail": "{\"skill_name\": \"parity-check\"} → # Parity check\n\n1. If the number is written in words (e.g. \"thirty million\"), call `text_to_number` first.\n2. Look at the last digit of the number.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+      },
+      {
+       "type": "llm",
+       "content": "Seven ends in a 7, which is not one of the even digits (0, 2, 4, 6, 8). Therefore, it is an odd number.",
+       "tool_calls": [],
+       "seconds": 5.99
+      }
+     ],
+     "answer": "Seven ends in a 7, which is not one of the even digits (0, 2, 4, 6, 8). Therefore, it is an odd number.",
+     "seconds": 10.22
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    },
+    {
+     "name": "load_skill",
+     "description": "Load a skill's full instructions. Use it when a skill's description matches the task."
+    }
+   ],
+   "skills": [
+    {
+     "name": "haiku",
+     "description": "Use when the user asks for a poem or a haiku."
+    },
+    {
+     "name": "parity-check",
+     "description": "Use when asked whether a number is even or odd."
+    },
+    {
+     "name": "roman-numerals",
+     "description": "Use when the number is written in Roman numerals, e.g. XLII."
+    }
+   ]
+  },
+  {
+   "mode": "Agent + Skills",
+   "input": "is 3.5 even?",
+   "verdict": "ok",
+   "turns": [
+    {
+     "user": "is 3.5 even?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "load_skill",
+         "args": {
+          "skill_name": "parity-check"
+         }
+        }
+       ],
+       "seconds": 9.68
+      },
+      {
+       "type": "step",
+       "title": "📖 Skill: parity-check",
+       "detail": "{\"skill_name\": \"parity-check\"} → # Parity check\n\n1. If the number is written in words (e.g. \"thirty million\"), call `text_to_number` first.\n2. Look at the last digit of the number.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+      },
+      {
+       "type": "llm",
+       "content": "False",
+       "tool_calls": [],
+       "seconds": 3.57
+      }
+     ],
+     "answer": "False",
+     "seconds": 13.25
+    },
+    {
+     "user": "Why?",
+     "events": [
+      {
+       "type": "llm",
+       "content": "The number 3.5 is not even because its last digit is 5, which is not 0, 2, 4, 6, or 8.",
+       "tool_calls": [],
+       "seconds": 4.64
+      }
+     ],
+     "answer": "The number 3.5 is not even because its last digit is 5, which is not 0, 2, 4, 6, or 8.",
+     "seconds": 4.65
+    }
+   ],
+   "tools": [
+    {
+     "name": "text_to_number",
+     "description": "Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer."
+    },
+    {
+     "name": "get_weather",
+     "description": "Get the current weather for a city."
+    },
+    {
+     "name": "load_skill",
+     "description": "Load a skill's full instructions. Use it when a skill's description matches the task."
+    }
+   ],
+   "skills": [
+    {
+     "name": "haiku",
+     "description": "Use when the user asks for a poem or a haiku."
+    },
+    {
+     "name": "parity-check",
+     "description": "Use when asked whether a number is even or odd."
+    },
+    {
+     "name": "roman-numerals",
+     "description": "Use when the number is written in Roman numerals, e.g. XLII."
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "tools": {
+   "text_to_number": "def text_to_number(text: str) -> int:\n    \"\"\"Turn '42', 'thirty million', '3 million' or 'negative seven' into an int.\"\"\"\n    try:\n        value = float(text)\n    except ValueError:\n        value = None\n    if value is not None:\n        if not value.is_integer():\n            raise ValueError(f\"'{text}' is not a whole number\")\n        return int(value)\n\n    words = text.lower().split()\n\n    # word2number ignores signs, so handle \"negative\" / \"minus\" ourselves\n    sign = 1\n    if words and words[0] in NEGATIVE_WORDS:\n        sign = -1\n        words = words[1:]\n\n    words = [DIGIT_TO_WORD.get(w, w) for w in words]\n    cleaned = \" \".join(words).replace(\" and \", \" \").replace(\" and\", \"\")\n    try:\n        return sign * w2n.word_to_num(cleaned)\n    except (ValueError, IndexError) as e:\n        raise ValueError(f\"Could not parse '{text}' as a number: {e}\")",
+   "is_even": "def is_even(number: int) -> bool:\n    return number % 2 == 0",
+   "get_weather": "def get_weather(city: str) -> str:\n    return f\"Sunny, 31°C in {city}\"",
+   "load_skill": "def load_skill(name: str) -> str:\n    path = os.path.join(SKILLS_DIR, name, \"SKILL.md\")\n    if name not in {s[\"name\"] for s in list_skills()} or not os.path.isfile(path):\n        return f\"Error: no skill named '{name}'\"\n    with open(path, encoding=\"utf-8\") as f:\n        _, body = parse_skill(f.read())\n    return body"
+  },
+  "mcp_tools": {
+   "text_to_number": "@mcp.tool()\ndef text_to_number(\n    text: Annotated[str, Field(description=\"The number as written, e.g. 'thirty million' or '3 million'\")],\n) -> int:\n    \"\"\"Convert a number written in words or digits (e.g. 'thirty million', '3 million') into an integer.\"\"\"\n    return number_tools.text_to_number(text)",
+   "is_even": "@mcp.tool()\ndef is_even(number: Annotated[int, Field(description=\"The integer to check\")]) -> bool:\n    \"\"\"Check if an integer is even. Always pass a plain integer, not a string.\"\"\"\n    return number_tools.is_even(number)",
+   "get_weather": "@mcp.tool()\ndef get_weather(city: Annotated[str, Field(description=\"The city, e.g. 'Kuala Lumpur'\")]) -> str:\n    \"\"\"Get the current weather for a city.\"\"\"\n    return decoy_tools.get_weather(city)"
+  },
+  "skills": {
+   "haiku": "---\nname: haiku\ndescription: Use when the user asks for a poem or a haiku.\n---\n\n# Haiku\n\nWrite a haiku about the user's topic: three lines with 5, 7 and 5 syllables.",
+   "parity-check": "---\nname: parity-check\ndescription: Use when asked whether a number is even or odd.\n---\n\n# Parity check\n\n1. If the number is written in words (e.g. \"thirty million\"), call `text_to_number` first.\n2. Look at the last digit of the number.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False.",
+   "roman-numerals": "---\nname: roman-numerals\ndescription: Use when the number is written in Roman numerals, e.g. XLII.\n---\n\n# Roman numerals\n\n1. `text_to_number` cannot read Roman numerals, so convert it yourself: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. When a smaller numeral comes before a larger one, subtract it (IV = 4, XL = 40).\n2. Look at the last digit of the result.\n3. If it is 0, 2, 4, 6 or 8, answer True. Otherwise answer False."
+  }
+ }
+}

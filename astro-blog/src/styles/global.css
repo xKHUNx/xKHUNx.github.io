@@ -16,6 +16,8 @@
   --border:      #E6DDD5;
   --bg:          #FAF8F5;
   --bg-card:     #FFFFFF;
+  --call:        #2F7A72;
+  --call-pale:   #E6F2F0;
   --serif:       'DM Serif Display', Georgia, serif;
   --sans:        'DM Sans', system-ui, sans-serif;
   --mono:        'DM Mono', 'Courier New', monospace;
@@ -33,6 +35,8 @@
   --border:      #2E2520;
   --bg:          #141210;
   --bg-card:     #1C1916;
+  --call:        #6FB8AE;
+  --call-pale:   #16231F;
 }
 
 /* ─── Base ─── */
@@ -312,9 +316,9 @@ body {
 /* ─── Post page: 3-column layout ─── */
 .post-page-body {
   display: grid;
-  grid-template-columns: 260px 1fr 220px;
-  gap: 0 48px;
-  max-width: 1200px;
+  grid-template-columns: 180px minmax(0, 1fr) 200px;
+  gap: 0 40px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 48px 32px 80px;
 }
@@ -404,19 +408,35 @@ body {
   font-family: var(--mono); font-size: 0.82em; line-height: 1.65;
 }
 .markdown-body pre code { background: none; border: none; padding: 0; font-size: inherit; }
+/* On wide screens, code blocks stick out a little past the text so long lines fit */
+@media (min-width: 1025px) {
+  .markdown-body pre { margin-left: -32px; margin-right: -32px; }
+}
 .markdown-body figure { margin: 2em 0; }
 .markdown-body figure img { width: 100%; border: 1px solid var(--border); border-radius: 4px; display: block; }
 .markdown-body figcaption {
-  font-family: var(--mono); font-size: 0.65rem;
-  letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: 0.82rem; line-height: 1.5;
   color: var(--text-faint); text-align: center; margin-top: 8px;
 }
 .markdown-body ul, .markdown-body ol { padding-left: 1.5em; margin-bottom: 1.35em; }
 .markdown-body li { margin-bottom: 0.3em; }
 .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+/* Tables: rows divided by thin lines only, an uppercase header over an accent rule,
+   and the first column bold as row labels */
 .markdown-body table { width: 100%; border-collapse: collapse; margin-bottom: 1.35em; font-size: 0.88rem; }
-.markdown-body th, .markdown-body td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
-.markdown-body th { background: var(--accent-pale); font-weight: 500; }
+.markdown-body th, .markdown-body td {
+  border: none; border-bottom: 1px solid var(--border);
+  padding: 12px 14px; text-align: left; vertical-align: top;
+}
+.markdown-body th {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text); border-bottom: 2px solid var(--accent);
+}
+.markdown-body tbody td:first-child { font-weight: 600; color: var(--text); min-width: 8em; }
+.markdown-body tbody tr:last-child td { border-bottom: none; }
+.markdown-body tbody tr:hover td { background: var(--accent-pale); }
+.captioned-table { margin: 0 0 2em; }
+.markdown-body .captioned-table table { margin-bottom: 0; }
 .markdown-body img {
   max-width: 100%;
   border-radius: 4px;
@@ -427,7 +447,12 @@ body {
 
 /* TOC */
 .post-toc { padding-top: 4px; }
-.toc-sticky { position: sticky; top: 76px; }
+.toc-sticky {
+  position: sticky; top: 76px;
+  /* Long contents scroll inside the box instead of running off the screen */
+  max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
 .toc-label {
   font-family: var(--mono); font-size: 0.6rem;
   letter-spacing: 0.14em; text-transform: uppercase;
@@ -448,6 +473,10 @@ body {
   text-decoration: none; line-height: 1.4; display: block;
 }
 .toc-list a:hover { color: var(--accent); }
+/* Subsections: indented, smaller and lighter than their section */
+.toc-list li.toc-sub { padding-left: 26px; }
+.toc-list li.toc-sub a { font-size: 0.72rem; color: var(--text-faint); }
+.toc-list li.toc-sub a:hover, .toc-list li.toc-sub.active a { color: var(--accent); }
 
 /* Post footer elements */
 .post-divider { height: 1px; background: var(--border); margin: 48px 0; }
@@ -567,10 +596,33 @@ body {
   border: 1px solid var(--border); border-radius: 4px;
 }
 .captioned-image figcaption {
-  font-family: var(--mono); font-size: 0.65rem;
-  letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: 0.82rem; line-height: 1.5;
   color: var(--text-faint); text-align: center; margin-top: 8px;
 }
+
+/* ─── Diagrams ─── */
+.diagram { margin: 2em 0; }
+.diagram-scroll { overflow-x: auto; }
+.diagram svg { display: block; width: 100%; max-width: 720px; min-width: 500px; height: auto; margin: 0 auto; font-family: var(--sans); }
+.diagram figcaption {
+  font-size: 0.82rem; line-height: 1.5;
+  color: var(--text-faint); text-align: center; margin-top: 8px;
+}
+.d-zone { fill: none; stroke: var(--text-faint); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.d-box { fill: var(--bg-card); stroke: var(--border); stroke-width: 1.5; }
+.d-cell { fill: none; stroke: var(--accent-2); stroke-width: 2.5; }
+.d-box-accent { fill: var(--accent-pale); stroke: var(--accent); stroke-width: 1.5; }
+.d-box-call { fill: var(--call-pale); stroke: var(--call); stroke-width: 1.5; }
+.d-title { fill: var(--text); font-size: 17px; font-weight: 600; }
+.d-label { fill: var(--text); font-size: 15px; font-weight: 600; }
+.d-sub { fill: var(--text-muted); font-size: 12.5px; }
+.d-zone-label { fill: var(--text-faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; }
+.d-accent-text { fill: var(--accent); font-size: 13px; font-weight: 500; }
+.d-mono { font-family: var(--mono); }
+.d-arrow { fill: none; stroke: var(--text-muted); stroke-width: 1.6; }
+.d-arrow-accent { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.d-head { fill: var(--text-muted); }
+.d-head-accent { fill: var(--accent); }
 
 /* ─── Responsive ─── */
 @media (max-width: 1024px) {
@@ -590,6 +642,7 @@ body {
 }
 
 @media (max-width: 640px) {
+  .markdown-body table { display: block; overflow-x: auto; }
   html { font-size: 16px; }
   .header-inner { padding: 0 16px; height: 52px; }
   .container { padding: 0 16px; }

@@ -1,0 +1,46 @@
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 820 248" role="img" aria-labelledby="llmbox-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="llmbox-title">Text in, the LLM, text out, with three examples. "What is the answer to life?" goes into the LLM, and "42" comes out. "Is 42 an even number?" goes into the LLM, and "Yes" comes out. "Why?" goes into the LLM, and "Why what?" comes out.</title>
+      <defs>
+        <marker id="llmbox-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+      </defs>
+
+      <text class="d-sub" x="150" y="30" text-anchor="middle">Text in</text>
+      <text class="d-sub" x="670" y="30" text-anchor="middle">Text out</text>
+
+      <!-- Example 1 -->
+      <rect class="d-box" x="20" y="44" width="260" height="52" rx="6" />
+      <text class="d-label" x="150" y="75" text-anchor="middle">“What is the answer to life?”</text>
+      <path class="d-arrow" d="M282,70 H346" marker-end="url(#llmbox-head)" />
+      <rect class="d-box-accent" x="350" y="44" width="120" height="52" rx="10" />
+      <text class="d-label" x="410" y="75" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M472,70 H536" marker-end="url(#llmbox-head)" />
+      <rect class="d-box" x="540" y="44" width="260" height="52" rx="6" />
+      <text class="d-label" x="670" y="75" text-anchor="middle">“42”</text>
+
+      <!-- Example 2 -->
+      <rect class="d-box" x="20" y="112" width="260" height="52" rx="6" />
+      <text class="d-label" x="150" y="143" text-anchor="middle">“Is 42 an even number?”</text>
+      <path class="d-arrow" d="M282,138 H346" marker-end="url(#llmbox-head)" />
+      <rect class="d-box-accent" x="350" y="112" width="120" height="52" rx="10" />
+      <text class="d-label" x="410" y="143" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M472,138 H536" marker-end="url(#llmbox-head)" />
+      <rect class="d-box" x="540" y="112" width="260" height="52" rx="6" />
+      <text class="d-label" x="670" y="143" text-anchor="middle">“Yes”</text>
+
+      <!-- Example 3 -->
+      <rect class="d-box" x="20" y="180" width="260" height="52" rx="6" />
+      <text class="d-label" x="150" y="211" text-anchor="middle">“Why?”</text>
+      <path class="d-arrow" d="M282,206 H346" marker-end="url(#llmbox-head)" />
+      <rect class="d-box-accent" x="350" y="180" width="120" height="52" rx="10" />
+      <text class="d-label" x="410" y="211" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M472,206 H536" marker-end="url(#llmbox-head)" />
+      <rect class="d-box" x="540" y="180" width="260" height="52" rx="6" />
+      <text class="d-label" x="670" y="211" text-anchor="middle">“Why what?”</text>
+    </svg>
+  </div>
+  <figcaption>An LLM takes in text and gives out text. It doesn't remember anything, so when asked “Why?”, it has no idea what the question is about.</figcaption>
+</figure>

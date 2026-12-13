@@ -1,0 +1,97 @@
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 680 606" role="img" aria-labelledby="lva-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="lva-title">Four panels, each with text in, the LLM, and text out on one line. LLM: nothing else. Chatbot: adds a chat history it reads and writes. Agentic workflow, path predefined by code: the LLM's output picks one of two tool paths the code laid out, the other path not taken, then text out, in one pass, with a chat history. Agent, path decided by the LLM, in a loop: a chat history plus tools, with the LLM taking an action, getting the result back, and going round again until it answers. Legend: grey, predefined by code; orange, decided by the LLM; dashed, path not taken.</title>
+      <defs>
+        <marker id="lva-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head" />
+        </marker>
+        <marker id="lva-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="d-head-accent" />
+        </marker>
+      </defs>
+
+      <!-- LLM: text in, text out -->
+      <text class="d-title" x="24" y="30">LLM</text>
+
+      <text class="d-label" x="50" y="119" text-anchor="middle">Text</text>
+      <path class="d-arrow" d="M72,114 H126" marker-end="url(#lva-head)" />
+      <rect class="d-box-accent" x="130" y="92" width="90" height="44" rx="10" />
+      <text class="d-label" x="175" y="119" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M222,114 H280" marker-end="url(#lva-head)" />
+      <text class="d-label" x="304" y="119" text-anchor="middle">Text</text>
+
+      <!-- Chatbot: plus a chat history -->
+      <text class="d-title" x="354" y="30">Chatbot</text>
+
+      <text class="d-label" x="380" y="119" text-anchor="middle">Text</text>
+      <path class="d-arrow" d="M402,114 H456" marker-end="url(#lva-head)" />
+      <rect class="d-box-accent" x="460" y="92" width="90" height="44" rx="10" />
+      <text class="d-label" x="505" y="119" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M552,114 H610" marker-end="url(#lva-head)" />
+      <text class="d-label" x="634" y="119" text-anchor="middle">Text</text>
+
+      <path class="d-arrow" d="M505,140 V190" marker-start="url(#lva-head)" marker-end="url(#lva-head)" />
+      <text class="d-sub" x="513" y="169">Read/Write</text>
+      <rect class="d-box" x="440" y="194" width="130" height="40" rx="6" />
+      <text class="d-label" x="505" y="219" text-anchor="middle">Chat history</text>
+
+      <!-- Agentic workflow: one pass, down a path the code laid out -->
+      <text class="d-title" x="24" y="320">Agentic workflow</text>
+
+      <text class="d-label" x="50" y="409" text-anchor="middle">Text</text>
+      <path class="d-arrow" d="M72,404 H90" marker-end="url(#lva-head)" />
+      <rect class="d-box-accent" x="94" y="382" width="60" height="44" rx="10" />
+      <text class="d-label" x="124" y="409" text-anchor="middle">LLM</text>
+
+      <path class="d-arrow" d="M156,396 L184,376" marker-end="url(#lva-head)" />
+      <path class="d-arrow" d="M156,412 L184,432" stroke-dasharray="4 3" marker-end="url(#lva-head)" />
+      <rect class="d-box-call" x="188" y="354" width="60" height="32" rx="6" />
+      <text class="d-label" x="218" y="375" text-anchor="middle">Tool</text>
+      <rect class="d-box-call" x="188" y="422" width="60" height="32" rx="6" style="fill: none; stroke-dasharray: 4 3" />
+      <text class="d-sub" x="218" y="442" text-anchor="middle">Tool</text>
+      <path class="d-arrow" d="M250,374 L278,394" marker-end="url(#lva-head)" />
+      <path class="d-arrow" d="M250,434 L278,414" stroke-dasharray="4 3" marker-end="url(#lva-head)" />
+      <text class="d-label" x="304" y="409" text-anchor="middle">Text</text>
+
+      <path class="d-arrow" d="M124,430 V480" marker-start="url(#lva-head)" marker-end="url(#lva-head)" />
+      <text class="d-sub" x="116" y="459" text-anchor="end">Read/Write</text>
+      <rect class="d-box" x="59" y="484" width="130" height="40" rx="6" />
+      <text class="d-label" x="124" y="509" text-anchor="middle">Chat history</text>
+      <text class="d-accent-text" x="175" y="556" text-anchor="middle">Path predefined by code</text>
+
+      <!-- Agent: loops between the LLM and the tools until it answers -->
+      <text class="d-title" x="354" y="320">Agent</text>
+
+      <text class="d-label" x="380" y="409" text-anchor="middle">Text</text>
+      <path class="d-arrow" d="M402,404 H456" marker-end="url(#lva-head)" />
+      <rect class="d-box-accent" x="460" y="382" width="90" height="44" rx="10" />
+      <text class="d-label" x="505" y="409" text-anchor="middle">LLM</text>
+      <path class="d-arrow" d="M552,404 H610" marker-end="url(#lva-head)" />
+      <text class="d-label" x="634" y="409" text-anchor="middle">Text</text>
+
+      <path class="d-arrow" d="M480,430 L447,480" marker-start="url(#lva-head)" marker-end="url(#lva-head)" />
+      <text class="d-sub" x="455" y="453" text-anchor="end">Read/Write</text>
+      <rect class="d-box" x="370" y="484" width="120" height="40" rx="6" />
+      <text class="d-label" x="430" y="509" text-anchor="middle">Chat history</text>
+
+      <!-- The loop: action out, result back, round again -->
+      <path class="d-arrow-accent" d="M520,430 C520,458 535,474 552,482" marker-end="url(#lva-head-accent)" />
+      <path class="d-arrow-accent" d="M612,482 C612,450 585,432 552,428" marker-end="url(#lva-head-accent)" />
+      <text class="d-sub" x="538" y="452">Action</text>
+      <text class="d-sub" x="616" y="452">Result</text>
+      <rect class="d-box-call" x="520" y="484" width="120" height="40" rx="6" />
+      <text class="d-label" x="580" y="509" text-anchor="middle">Tools</text>
+      <text class="d-accent-text" x="505" y="556" text-anchor="middle">Path decided by the LLM, in a loop</text>
+
+      <!-- Legend -->
+      <path class="d-arrow" d="M40,590 H80" marker-end="url(#lva-head)" />
+      <text class="d-sub" x="90" y="594">Predefined by code</text>
+      <path class="d-arrow-accent" d="M260,590 H300" marker-end="url(#lva-head-accent)" />
+      <text class="d-sub" x="310" y="594">Decided by the LLM</text>
+      <path class="d-arrow" d="M450,590 H490" stroke-dasharray="4 3" marker-end="url(#lva-head)" />
+      <text class="d-sub" x="500" y="594">Path not taken</text>
+    </svg>
+  </div>
+  <figcaption>LLM = the brain. Chatbot = brain + memory. Agentic workflow = brain + tools on a fixed path. Agent = brain + memory + tools, choosing its own path.</figcaption>
+</figure>
