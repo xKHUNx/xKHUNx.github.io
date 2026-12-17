@@ -52,14 +52,14 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
   <link rel="shortcut icon" href="/favicon.ico" />
 
   <!-- Site name for Google -->
-  <script type="application/ld+json">
-    {JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Khun's Blog",
-      "url": "https://xkhunx.github.io"
-    })}
-  </script>
+  {/* set:html is needed: Astro doesn't evaluate {...} inside a script tag */}
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": siteTitle,
+    "alternateName": "xkhunx.github.io",
+    "url": `${siteUrl}/`,
+  })} />
 
   <!-- MathJax -->
   <script>
